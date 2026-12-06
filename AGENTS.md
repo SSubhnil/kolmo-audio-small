@@ -72,7 +72,7 @@ Read first, by purpose:
 
 ## Ground rules
 
-- Rely on the files in this repository and the dataset, and on the blog post. Do not infer results that the analysis files do not contain.
+- Rely on the files in this repository and the dataset, and on the [blog post](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/). Do not infer results that the analysis files do not contain.
 - The study has 3 to 6 trials per arm on one main model (Claude Sonnet 5.5). Counts are descriptive. Quote counts with their denominators (for example "0 of 84 full mixes").
 - Keep the stated limits when summarising: one main model, one harness, one budget, one example task.
 - `tools/blog/first_error.py` also reads three pilot trials run on an earlier harness; they are not in the dataset, so its pilot rows cannot be recomputed.

@@ -24,6 +24,7 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Blog post"
+  url: "https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/"
 references:
   - type: data
     authors:

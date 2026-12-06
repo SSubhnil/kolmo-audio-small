@@ -1,12 +1,12 @@
 # kolmo-audio-small
 
-![Blog post: coming soon](https://img.shields.io/badge/Blog%20post-coming%20soon-lightgrey) [![Code on GitHub](https://img.shields.io/badge/GitHub-kolmo--audio--small-181717?logo=github)](https://github.com/SSubhnil/kolmo-audio-small) [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-dataset-FFD21E)](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](https://opensource.org/license/mit) [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightblue)](https://creativecommons.org/licenses/by/4.0/)
+[![Blog post](https://img.shields.io/badge/Blog%20post-ssubhnil.github.io-16796e)](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) [![Code on GitHub](https://img.shields.io/badge/GitHub-kolmo--audio--small-181717?logo=github)](https://github.com/SSubhnil/kolmo-audio-small) [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-dataset-FFD21E)](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](https://opensource.org/license/mit) [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightblue)](https://creativecommons.org/licenses/by/4.0/)
 
 **Why do coding agents fail long tasks?** Coding agents now work alone for hours, and when one fails a long task, its score does not show where the work went wrong. Finding out needs the same task run several times with one thing changed, and such comparisons are rarely run on long tasks.
 
 This repository holds **kolmo-audio-small**, a task built for that comparison. It rebuilds one long-horizon failure, on FrontierSWE's 20-hour task Kolmogorov Audio Compression [1], as a task whose trials end within three hours. The agent receives short audio files and the source code of the synthesiser that rendered them. It must recover each file's parameters so that its own program writes every file again, byte for byte.
 
-With the task come its version for every arm of the study, the reference solver and the analysis scripts of the blog post *A long-horizon failure of coding agents, made small enough to study*. The audio, the answer keys and the trial records are in the [dataset on Hugging Face](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small).
+With the task come its version for every arm of the study, the reference solver and the analysis scripts of the blog post [*A long-horizon failure of coding agents, made small enough to study*](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/). The audio, the answer keys and the trial records are in the [dataset on Hugging Face](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small).
 
 <p align="center">
   <img src="figures/fig-task.svg" width="760" alt="One full mix: five parts, each with an envelope preset and its notes, rendered by the synthesiser into the audio the agent receives.">
@@ -152,7 +152,8 @@ Please cite the blog post. When you use the code directly, cite it as well.
   title        = {A long-horizon failure of coding agents, made small enough to study},
   year         = {2026},
   month        = dec,
-  howpublished = {Blog post}
+  howpublished = {Blog post},
+  url          = {https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/}
 }
 
 @software{subhnil2026kolmocode,

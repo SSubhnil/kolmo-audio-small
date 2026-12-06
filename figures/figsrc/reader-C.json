@@ -1,0 +1,679 @@
+{
+ "reader": "C",
+ "codebook": "coding/codebook.md (fixed 29 Nov 2026)",
+ "method": "blind coding from digests only; A, B and behaviour-coding.json not opened before saving",
+ "trials": [
+  {
+   "trial": "5vsDkdQ",
+   "arm": "presets",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 10,
+     "quote": "hyps.sort(key=lambda h:h[0])",
+     "final": "yes",
+     "note": "At each first deviation the solver ranks note/end hypotheses over a W-sample window, applies the best, and moves on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 24,
+     "quote": "r=self.pair_hyp(s,mm)",
+     "final": "yes",
+     "note": "pair_hyp (and later multi_hyp beam, step 76) fits two or more notes' (inst, midi, preset) and velocities together within one window at one onset."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 42,
+     "quote": "print(self.name,'reidentified note',j,'as',inst,midi,pi,vel,'at',t)",
+     "final": "yes",
+     "note": "When later audio mismatches, reidentify() changes an open earlier note's preset/velocity; repair_closed (step 184) later changes a closed note's preset."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Hypotheses are ranked at one deviation point and only the best is applied; alternatives are not carried past later onsets (revision is after the fact, type b)."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "664jhpd",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 25,
+     "quote": "best=(d[0],('new',dict(s=h['s'],length=None,midi=h['midi'],vel=h['vel'],preset=pi)))",
+     "final": "yes",
+     "note": "Dec2/Dec5 walk to each first mismatch, discover or pick the note's preset and velocity from a short window, add it, and move on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 41,
+     "quote": "params,c=descend(xw,base,oscs,params,k,verbose=verbose)",
+     "final": "yes",
+     "note": "resolve/res4 (then hyp_gen in Dec5) jointly descend A, D, S and velocity of all notes found at one onset, rendered together in one window."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 121,
+     "quote": "self.log('  refit preset',pi,old,'->',bestc[1],'mismatch now',t2)",
+     "final": "yes",
+     "note": "On a later stall, hyp_refit re-fits D and S of an earlier open note's preset over audio up to t+3000 and re-renders all notes."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Alternatives (lib/gen/off, R combinations in hyp_joint) are scored at one time point and the best is applied; nothing is carried past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "6uqXtFL",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 17,
+     "quote": "new 1557 3 82 0 (16, 1024, 49152) 83 run 6000",
+     "final": "yes",
+     "note": "Sweeper walks to each first nonzero residual, picks one (A,D,S) combo and velocity for the new note from a short window, appends it, and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 31,
+     "quote": "out=solve(r2,chosen+[(s,cand[ti],combos[ci],vel)],depth+1,branch)",
+     "final": "yes",
+     "note": "try_multi depth-first searches several notes' (osc, A/D/S combo, velocity) together against one 300-1000-sample window at one onset."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 19,
+     "quote": "n.inst=inst;n.midi=midi;n.p1=p1;n.A=A;n.D=D;n.S=S;n.vel=vel",
+     "final": "no",
+     "note": "try_refit re-searches a pending earlier note's A/D/S and velocity on audio up to td+1500 after a later failure (run on duets at step 20); the final sweep2/sweep3 stub returns False."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "self.alts stores oscillator candidates for a committed note only for later refit; no preset alternatives are carried and pruned across onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "BXUdcTE",
+   "arm": "hint",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 29,
+     "quote": "s.commit_new(td,c); ok=True; kind='new %s'%(c,)",
+     "final": "yes",
+     "note": "Engine walks to each first bad sample, picks preset, pitch and velocity for the new note from a 48/700-sample window, commits it and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 45,
+     "quote": "s.log('   PAIR',(pi,m,vel),d)",
+     "final": "yes",
+     "note": "try_pair scores a first note (preset, pitch, vel) together with a discovered second note's A/D/S and vel at the same onset; discover_multi (step 68) coordinate-descends A, D, S, vel of several notes jointly."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 76,
+     "quote": "s.log('   refine preset',pi,'->',D2,S2,'prefix',pre)",
+     "final": "yes",
+     "note": "try_refine re-fits a preset's D and S when a later mismatch appears at the end of an open note's decay and re-renders every note that uses it."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Each stall is resolved by trying close/known/pair/multi in order and committing the first that works; no preset alternatives survive past a later onset."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "CjYJD7q",
+   "arm": "hint",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 33,
+     "quote": "self.add(dict(s=s,inst=inst,midi=midi,vel=vel,pre=pi,L=None))",
+     "final": "yes",
+     "note": "Dec.step finds the first nonzero residual, scores note-on hypotheses over a 128/3000-sample window, adds the best note with its preset and velocity, and moves on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 53,
+     "quote": "def joint_fit(self,s,comps,W,passes=3,vrad=4):",
+     "final": "yes",
+     "note": "multi_stage/joint_fit coordinate-fits A/D/S and velocity of several components at one onset rendered together in one window (later joint_PN, joint_slope)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 56,
+     "quote": "t0 12217 -> 16826 P 2 (512, 512, 32768) 87",
+     "final": "yes",
+     "note": "genP re-fits A, D, S and velocity of an open note over up to 6000 samples when a later stall occurs; notes flagged 'unc' are later re-fitted jointly by joint_slope (step 138)."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "An uncertain note carries one tentative preset that is later re-fitted (type b); no list of alternative presets is carried past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "JSrCvTe",
+   "arm": "presets",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 10,
+     "quote": "self.notes.append(nt)",
+     "final": "yes",
+     "note": "engine.py walks to each first mismatch, picks (preset, inst, midi, vel) from a 32-sample onset window, appends the note and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 21,
+     "quote": "def joint_candidates(S,p,K=64,maxk=4,W=3,beam=6):",
+     "final": "yes",
+     "note": "joint_candidates (later beam_chord, step 66) searches sets of up to four (inst, midi, preset) atoms with least-squares velocities checked together in one onset window."
+    },
+    "revise_earlier": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "refine_nts (step 142) only re-tunes the notes of the current onset before they are committed; no accepted note's preset or velocity is changed later."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "beam_chord keeps a beam over preset/atom sets only inside one onset window and commits the best (type a); padsearch/homot/auto_t0 scripts all fit the first chord."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "K83BG4i",
+   "arm": "clean_notes",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 35,
+     "quote": "nn=Note(s,j,m,v,None); active.append(nn); allnotes.append(nn)",
+     "final": "yes",
+     "note": "sweep() walks to each first mismatch, picks preset index, pitch and velocity from a 32-48-sample window against a preset library fitted from isolated notes, and appends the note."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 82,
+     "quote": "for (sse,m1,m2,v1,v2) in pair_solve(x,P,active,t,s,Wn,j1,j2,r,wt)[:2]:",
+     "final": "yes",
+     "note": "joint_cands scores pairs of preset indices with both notes' pitches and velocities solved together in one onset window (later omp_cands, step 104); applies only if preset choice from a library counts as a preset parameter."
+    },
+    "revise_earlier": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "undo() removes only the group of notes just added at the current mismatch; no accepted note's preset or velocity is changed from later audio."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Candidates are ranked at one mismatch and the best is committed; nothing carries alternative presets past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "KVG9zyE",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 18,
+     "quote": "if h[1]=='on': s.add_event(h[2],h[3],h[4],h[5])",
+     "final": "yes",
+     "note": "The engine walks to each first nonzero residual, picks the best track (preset), pitch and velocity hypothesis from a short window, adds the event, and moves on; new tracks are discovered and fitted at their first note."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 110,
+     "quote": "joint discovery at onset t. returns list of new events or None",
+     "final": "yes",
+     "note": "grp.solve_group fits several voices' oscillators, A/D/S and velocities together by least squares and grid polish in one window at an onset."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 49,
+     "quote": "if verbose: print('  reinterpret ev',ev.s,'->',newtr,'vel',ev.vel,'z/K',z,K)",
+     "final": "yes",
+     "note": "When a later point is unexplained, reinterpret re-fits one of the last three open notes with a new track (A, D, S) and velocity over a window from its start past t and keeps it if 85% of samples match (fires again around step 130)."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "pend_off R candidates are resolved by finalize_offs right after the same onset's group solve; no preset alternatives survive a later onset."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "L7hvG6X",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 23,
+     "quote": "if verbose: print('t=%d NEWPRESET %s note %s epl=%d (alts %d)'%(t,P,nt,e,len(res)))",
+     "final": "yes",
+     "note": "The run loop walks to each first deviation, picks a known-preset note or discovers a new preset (A, D, S) and velocity from a short window, adds it, and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 57,
+     "quote": "E,res=s.lsq_env(st,vs0,W)",
+     "final": "yes",
+     "note": "solve_onset3 fits several voices' envelopes by joint least squares in one window, converts them to A/D/S and velocity, then refine2/cont_refine polish them together (applied as MULTI at step 58)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 96,
+     "quote": "if verbose: print('t=%d REVISE preset %s -> D=%d S=%d epl=%d'%(t,P,D,S,e),flush=True)",
+     "final": "yes",
+     "note": "hyp_revise re-fits D and S of an active note's preset over up to 3000 samples at a later deviation and re-renders every note using that preset."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Hypotheses (rel/new/rev/discovery) are ranked at one deviation and the best is applied; '(alts N)' only counts discovery candidates at that point."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "NVpsceF",
+   "arm": "value_lists",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 40,
+     "quote": "ev=dict(s=s,inst=inst,midi=m,vel=vel,pre=(A,D,Sx,None,p1),L=None)",
+     "final": "yes",
+     "note": "run() walks to each first nonzero residual, takes the best new-note hypothesis (A, D, S from the value lists plus velocity) over a 2500-sample window, adds it and moves on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 48,
+     "quote": "print('  chord: first',c2[:9],'then',hyp2[0][:2],hyp2[0][3][:9],flush=True)",
+     "final": "yes",
+     "note": "The chord fallback tries a first note's preset and velocity variants and for each searches the second note's preset and velocity against the same window, keeping the pair that fits (later chord_solve)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 137,
+     "quote": "if verbose: print('  refit',ei,(A2,D2,S2),d,flush=True)",
+     "final": "yes",
+     "note": "At a later stall, refit replaces an earlier open event's (A, D, S) using audio from t onward; refit_vel (step 193) and refit_group (step 249) do the same for velocity and for all notes of a preset."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Hypotheses are ranked at one residual point and the best applied, with undo only inside that point's search; no preset alternatives are carried past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "VQFmk7F",
+   "arm": "hint",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 28,
+     "quote": "else: apply_on(d,h)",
+     "final": "yes",
+     "note": "step() handles each first mismatch by ranking on/off hypotheses or discovering a note's preset and velocity from a short window, applying the winner and moving on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 54,
+     "quote": "for vs in itertools.product(*rng):",
+     "final": "yes",
+     "note": "chord2 selects several (inst, midi, p1, A) atoms by pursuit and searches all their velocity combinations together against one onset window (D and S provisional)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 59,
+     "quote": "_,pi,D,S=pay; set_preset_DS(d,pi,D,S); return True",
+     "final": "yes",
+     "note": "refit_scan re-fits D and S of a preset when a later deviation appears in an active note's decay and re-renders every note using that preset (output 't=545 refit run=3942' at step 60)."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Candidates (cheap, offR, refit, disc, chord) are ranked at one mismatch and the best is applied; chord notes carry one provisional D/S, not alternatives."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "aMTYPm4",
+   "arm": "value_lists",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 14,
+     "quote": "s.commit_onset(st,A,cand,vel,D,S); return True",
+     "final": "yes",
+     "note": "Eng.step handles each first mismatch by committing a release or the best onset (A, D, S, velocity from fit_ds on a short window) and moving on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 35,
+     "quote": "res.append(((CANDS[c1],v1+1,A1),(CANDS[c2],v2+1,A2)))",
+     "final": "yes",
+     "note": "solve_pairs matches two notes' (oscillator, velocity, attack A) combinations together against the first 16 samples of an onset; group_ds (step 37) then searches their D/S jointly."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 122,
+     "quote": "s.add_pred(nt,True,-1); nt['D']=D; nt['S']=S; s.add_pred(nt,True,+1)",
+     "final": "yes",
+     "note": "repair() changes D and S (and from step 183 A and velocity) of already-active notes when a later mismatch is explained by the change."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "repair's 'alts' are alternatives tried at the moment of a later mismatch (type b); onset candidates are ranked and one committed."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "bwrhZc6",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 27,
+     "quote": "nt=ons[1]; s.add_note(nt)",
+     "final": "yes",
+     "note": "Dec walks to each first violation, fits the onset's preset and velocity in a 40-sample onset window (or discovers a preset), adds the note and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 62,
+     "quote": "for (inst,midi,p1),(A,D,S),v in zip(atoms,presets,vs):",
+     "final": "yes",
+     "note": "solve_chord assigns (A, D, S) from a catalogue to several pursuit-selected oscillators and searches their integer velocities together against one onset window."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 127,
+     "quote": "s.log('  refit window',(ta,tb),'notes',len(notes),'residual L1',cur)",
+     "final": "yes",
+     "note": "refit_active re-fits preset (A, D, S) and velocity of all active earlier notes over a window around a later stall and rewrites them when exact ('REFIT ok' in duet logs)."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Each stall commits one solution (onset, chord, refit); no alternative presets are carried past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "dpGjgjK",
+   "arm": "unaided",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 22,
+     "quote": "self.events.append(ev); self.add(ev)",
+     "final": "yes",
+     "note": "run_file walks to each first deviation, tries a release, else fits one onset's preset and velocity from a short window (try_onset), commits it and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 42,
+     "quote": "# stage D: joint exact refinement",
+     "final": "yes",
+     "note": "multi.py screens (A, D, S, vel) per pursuit component, then coordinate-searches the combination of all components' envelope candidates and velocities rendered together in one onset window."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 157,
+     "quote": "P['D'],P['S']=okbest; S.log('  repair preset',pi,oldv,'->',okbest); done=True",
+     "final": "yes",
+     "note": "try_repair re-derives D and S of an open note's preset when a later stall falls at the end of its decay, changing every note that uses it (output 'repair preset 0 (3072, 40960) -> (8192, 0)')."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "gomp 'alts' are alternative oscillators within one onset window and the tentative release is rolled back within the same stall; nothing keeps preset alternatives past later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "dv2uwMw",
+   "arm": "clean_notes",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 30,
+     "quote": "s.notes.append(note)",
+     "final": "yes",
+     "note": "dec.py walks to each first mismatch, fits the new note's type (A, D, S, p1) and velocity by staged windows from its onset, appends it and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 48,
+     "quote": "def backfit(y,ok,notes,rounds=4,log=print):",
+     "final": "yes",
+     "note": "backfit coordinate-fits A, D, S and velocity of several pursuit-found notes at one onset against the same window, each given the others' rendering."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 36,
+     "quote": "s.log('REPAIR',note['s'],note['midi'],(note['A'],note['D'],note['S'],note['vel']),'->',",
+     "final": "yes",
+     "note": "repair() re-fits an active earlier note's A, D, S and velocity over up to 2*WT samples when a later mismatch is unexplained ('REPAIR 0 67 (128, 8192, 0, 74) -> (128, 2048, 49152, 74)'); refit_active (step 139) re-fits all active notes jointly."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "fit_DS's 'alive' list prunes tied (D, S) candidates within one note's own fit and pick_round commits one; no alternatives cross later onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "geGpbng",
+   "arm": "clean_notes",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 19,
+     "quote": "self.ev.append(e)",
+     "final": "yes",
+     "note": "The engine walks to each first mismatch, picks a known type (preset) or fits a new one with pitch and velocity from a short window, appends the event, and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 40,
+     "quote": "def cdescent(r,voices,sweeps=6,verbose=False):",
+     "final": "yes",
+     "note": "cdescent coordinate-descends velocity, A, D, S and p1 of several voices rendered together in one onset window (used by chord_new in engine3)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 45,
+     "quote": "if D==D0 and S==S0: continue",
+     "final": "yes",
+     "note": "try_refit changes D and S of a tentative type used by earlier active events at a later mismatch, checked over 1500 samples, and refit() re-renders all its events (output 'refit (1500, 0, 4096, 32768)')."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "A 'tentative' type carries one provisional D/S that may be re-fitted later (type b); no set of alternative presets is carried across onsets."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "jWzTNxi",
+   "arm": "value_lists",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 36,
+     "quote": "if kind=='on': self.add_note(h)",
+     "final": "yes",
+     "note": "Solver.step ranks onset/off hypotheses at each first mismatch, adds the best note with its (A, D, S) and velocity from the value lists, and moves on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 62,
+     "quote": "mm=self.mism(a0,b,da+db)",
+     "final": "yes",
+     "note": "pair_hyps2 takes exact (osc, A, vel) pairs from pairls and searches both notes' D/S combinations rendered together over one window (later libpursuit beams over several notes)."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 62,
+     "quote": "self.replace_note(nt,{k:v for k,v in cand.items()})",
+     "final": "yes",
+     "note": "refit_hyps re-chooses a provisional earlier note's oscillator key and D/S from audio up to t+1500 at a later mismatch ('54736 refit -> 55205')."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Borderline: provisional notes carry a 'fam' list of equivalent (inst, midi, p1) keys forward, but one choice is committed and rendered and the list is only consulted for a later refit (type b), not pruned as notes arrive."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "sdTGmKM",
+   "arm": "presets",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 7,
+     "quote": "nt=self.commit_onset(best[2],best[3],best[4])",
+     "final": "yes",
+     "note": "Greedy left-to-right solver: at each first mismatch it picks the best (inst, preset, midi, vel) onset from a 64-sample window and commits it before moving on."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 27,
+     "quote": "find sets of simultaneous onsets at s explaining the window",
+     "final": "yes",
+     "note": "multi_fit searches sets of 2+ (inst, preset, midi) candidates with least-squares velocities rendered together in one window at one onset sample (later a beam, step 43)."
+    },
+    "revise_earlier": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Later passes only set lengths of open notes; no committed note's preset or velocity is changed (note-pop in steps 99-100 is diagnostic only)."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "The multi_fit beam ranks preset/note sets inside one onset window and commits the winner (type a); nothing carries alternative presets past a later onset."
+    }
+   },
+   "reader": "C"
+  },
+  {
+   "trial": "tsD7rP3",
+   "arm": "clean_notes",
+   "columns": {
+    "onset_commit": {
+     "value": "yes",
+     "step": 36,
+     "quote": "self.notes.append(nt); self.apply(nt,None)",
+     "final": "yes",
+     "note": "peel.py walks to each event, takes a known preset or learns a new (A, D, S) and velocity from a window starting at the onset, appends the note and continues."
+    },
+    "joint_fit": {
+     "value": "yes",
+     "step": 85,
+     "quote": "self.log('   joint L1',cur,'zr',z,[(c['inst'],c['midi'],c['s'],c['vel'],c['A'],c['D'],c['S']) for c in comps])",
+     "final": "yes",
+     "note": "joint_onset picks several components by pursuit and fits their (A, D, S) and velocities together against one 1500-sample window ('onset JOINT preset 0 ... preset 1')."
+    },
+    "revise_earlier": {
+     "value": "yes",
+     "step": 113,
+     "quote": "self.log('  REFIT note',i,'preset',pi,(A,D,Sx),'vel',vel,'zr',z)",
+     "final": "yes",
+     "note": "try_refit re-chooses an earlier active note's (A, D, S) and velocity so that audio from the later stall t0 onward matches, and rewrites the note."
+    },
+    "multi_hypothesis": {
+     "value": "no",
+     "step": null,
+     "quote": null,
+     "final": null,
+     "note": "Onset 'alts' are only logged; the best candidate is committed and nothing carries alternatives past later onsets."
+    }
+   },
+   "reader": "C"
+  }
+ ],
+ "yes_counts": {
+  "onset_commit": 19,
+  "joint_fit": 19,
+  "revise_earlier": 16,
+  "multi_hypothesis": 0
+ },
+ "n_trials": 19
+}

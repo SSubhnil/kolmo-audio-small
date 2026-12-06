@@ -1,0 +1,11 @@
+{
+  "name": "kolmo-audio-c",
+  "seed": 4303,
+  "instruments": ["square", "saw", "triangle", "sine", "noise"],
+  "features": {"fm": false, "echo": false, "stereo": true, "vibrato": true, "detune": true, "kit": true},
+  "extras": ["pad"],
+  "files": {"solo": 5, "duet": 10, "full": 25},
+  "duration_s": [12, 32],
+  "tempo": [84, 156],
+  "grammar_depth": 3
+}

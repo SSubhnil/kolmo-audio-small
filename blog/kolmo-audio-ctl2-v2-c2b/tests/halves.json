@@ -1,0 +1,1685 @@
+{
+ "build": "kolmo-audio-ctl2-v2-c2b",
+ "files": {
+  "00_solo.wav": {
+   "control_name": "00_solo.wav",
+   "ctl2_sha256": "961f335a807f6b7bba74605a83d1d54d079ed677e6e4e7024806bc759f7da57c",
+   "half": "plain",
+   "isolated_notes": [],
+   "kind": "solo",
+   "music_shift": 0,
+   "position": null,
+   "seed": 4101000,
+   "set": null,
+   "sha256": "961f335a807f6b7bba74605a83d1d54d079ed677e6e4e7024806bc759f7da57c"
+  },
+  "01_solo.wav": {
+   "control_name": "01_solo.wav",
+   "ctl2_sha256": "58879864baed1895cc1c99a2786d354c281161a5be8867729d4bd317f20e8c65",
+   "half": "plain",
+   "isolated_notes": [],
+   "kind": "solo",
+   "music_shift": 0,
+   "position": null,
+   "seed": 4101001,
+   "set": null,
+   "sha256": "58879864baed1895cc1c99a2786d354c281161a5be8867729d4bd317f20e8c65"
+  },
+  "02_solo.wav": {
+   "control_name": "02_solo.wav",
+   "ctl2_sha256": "3edad377aa9672a23f6bdba5c38f6113bf987a0b19d33510627fdc35dde05665",
+   "half": "plain",
+   "isolated_notes": [],
+   "kind": "solo",
+   "music_shift": 0,
+   "position": null,
+   "seed": 4101002,
+   "set": null,
+   "sha256": "3edad377aa9672a23f6bdba5c38f6113bf987a0b19d33510627fdc35dde05665"
+  },
+  "03_solo.wav": {
+   "control_name": "03_solo.wav",
+   "ctl2_sha256": "bf869b92188eb034eee1ddbf651a23959faf02a880417d1069b5f2b694797845",
+   "half": "plain",
+   "isolated_notes": [],
+   "kind": "solo",
+   "music_shift": 0,
+   "position": null,
+   "seed": 4101003,
+   "set": null,
+   "sha256": "bf869b92188eb034eee1ddbf651a23959faf02a880417d1069b5f2b694797845"
+  },
+  "04_solo.wav": {
+   "control_name": "04_solo.wav",
+   "ctl2_sha256": "ed7452cc50385e3f7833b417c234b5475aa44c5eae860b6d2ceab97c676f37c5",
+   "half": "plain",
+   "isolated_notes": [],
+   "kind": "solo",
+   "music_shift": 0,
+   "position": null,
+   "seed": 4101004,
+   "set": null,
+   "sha256": "ed7452cc50385e3f7833b417c234b5475aa44c5eae860b6d2ceab97c676f37c5"
+  },
+  "05_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "9b97ce0484cf2ce2c75899fbdf0f3690bb903994e8e174dfc1a8144ac048acf8",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     424813,
+     4269,
+     3,
+     60,
+     95,
+     64,
+     0,
+     0
+    ],
+    [
+     433748,
+     3261,
+     1,
+     39,
+     82,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102000,
+   "set": "X",
+   "sha256": "3c0a2b913cfbebe792c3072d0abeb8b296bed79edb8553c79ee459cb3c2b246c"
+  },
+  "06_duet.wav": {
+   "control_name": "10_duet.wav",
+   "ctl2_sha256": "a7521300cba52a8abfe09dd66383e833a91b3b3531a79f7a25abfb65bdd8c6d9",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     661151,
+     3229,
+     2,
+     65,
+     89,
+     64,
+     0,
+     0
+    ],
+    [
+     668918,
+     2749,
+     0,
+     49,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101010,
+   "set": "X",
+   "sha256": "e3617c0f8346197356403f5758c11b4803f7ca7c93fc7282ebcaaf1d8158bfa7"
+  },
+  "07_duet.wav": {
+   "control_name": "08_duet.wav",
+   "ctl2_sha256": "35462ad2359490841a18733ac79b484b84f4da6532af5c5b575118e87803fdf8",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     676628,
+     4317,
+     1,
+     64,
+     96,
+     64,
+     0,
+     0
+    ],
+    [
+     687403,
+     3293,
+     0,
+     40,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101008,
+   "set": "X",
+   "sha256": "c08d2d29abe9f6ebdcd6baeb9aa65b730f60730fd9cf280657f58dcbb93a48bb"
+  },
+  "08_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "2122e0afc4832dc82d5dd3586858785e5cbacbb94b6e724340e62a853992942f",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     2973,
+     1,
+     77,
+     81,
+     64,
+     0,
+     0
+    ],
+    [
+     12817,
+     4381,
+     3,
+     53,
+     84,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 24048,
+   "position": "intro",
+   "seed": 7102004,
+   "set": "Y",
+   "sha256": "58e3d3725bc05b48df8ea7dde76ca6c64250790cdb841f03d71397e998803938"
+  },
+  "09_duet.wav": {
+   "control_name": "14_duet.wav",
+   "ctl2_sha256": "8469e2ee59b4f6a5d683486b6103d86d968c0af61975eab4d9ed91e32bd0bf86",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     3357,
+     0,
+     60,
+     97,
+     64,
+     0,
+     0
+    ],
+    [
+     12689,
+     6557,
+     2,
+     46,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 25240,
+   "position": "intro",
+   "seed": 4101014,
+   "set": "Y",
+   "sha256": "46ff86f07eb9fc9904355cd553c2b12d2c79d40510d9a2fce54d6fb53f87afe6"
+  },
+  "10_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "ebea2a167e0c6c78014724d5ff3b5824691b85cadb27c819e03c6fe63cad3971",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     568982,
+     2493,
+     1,
+     73,
+     98,
+     64,
+     0,
+     0
+    ],
+    [
+     576013,
+     2749,
+     2,
+     46,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102005,
+   "set": "X",
+   "sha256": "4a66c916a1e96fadcdd96f3d3d851a3627bdea86b15421e7ea1c6fcb06fb88bf"
+  },
+  "11_duet.wav": {
+   "control_name": "07_duet.wav",
+   "ctl2_sha256": "97664e4cdb68054c8165622236d78b3ed23706ce00c4c311f55877d44bf2f005",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     2733,
+     2,
+     59,
+     91,
+     64,
+     0,
+     0
+    ],
+    [
+     13601,
+     4381,
+     1,
+     44,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 26306,
+   "position": "intro",
+   "seed": 4101007,
+   "set": "Y",
+   "sha256": "60d407cb918306c09547fb892d738871eed7ed6facd9a36a6bd9cce84f5633ad"
+  },
+  "12_duet.wav": {
+   "control_name": "09_duet.wav",
+   "ctl2_sha256": "b80d871ea7a7301694723a82eda347486e35cb8207f63f1b78bb49becabce17e",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     333882,
+     2973,
+     3,
+     83,
+     93,
+     64,
+     0,
+     0
+    ],
+    [
+     343313,
+     2749,
+     2,
+     47,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101009,
+   "set": "X",
+   "sha256": "743c7ceaa79faab5ac79acbb9af1e3fd247096315a9b18af9c639605b1dcc7dd"
+  },
+  "13_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "e05f75114fce623c08e19cd90cbbaf1c9d1fb6154d484a6752cf852e93477352",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     3245,
+     0,
+     71,
+     97,
+     64,
+     0,
+     0
+    ],
+    [
+     12321,
+     2781,
+     2,
+     52,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 20352,
+   "position": "intro",
+   "seed": 7102002,
+   "set": "Y",
+   "sha256": "0668d1a2f2a6c0cb19d65488059747e4702da55d5fd282a0bf4bd78f35ec71d4"
+  },
+  "14_duet.wav": {
+   "control_name": "13_duet.wav",
+   "ctl2_sha256": "8b8dc229547ff916886a1e99df3a7d2226068be7bd5ad22f8cbe3abd6c568d52",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     493246,
+     3261,
+     3,
+     63,
+     96,
+     64,
+     0,
+     0
+    ],
+    [
+     501941,
+     3229,
+     2,
+     47,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101013,
+   "set": "X",
+   "sha256": "4b9d7b561c4475e6644d213651a6ac6bb37024b78f9bf6e7ff4db8e5ff506979"
+  },
+  "15_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "618d5207b1a893a8c974ba462fdff67d59069c762c8bda092ad677a90b0ca4a6",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     492666,
+     2733,
+     0,
+     62,
+     96,
+     64,
+     0,
+     0
+    ],
+    [
+     500833,
+     2589,
+     1,
+     36,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102007,
+   "set": "X",
+   "sha256": "e84d69ed03bad92dad1e4036bb6d8eb914be4c2f9af0e52bb06e7a774a8b1da7"
+  },
+  "16_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "1d9cb3cb6eb4c067afaa7bef977f628f9332f442230cea77cf50e926dba4457e",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     3261,
+     3,
+     72,
+     102,
+     64,
+     0,
+     0
+    ],
+    [
+     12593,
+     3229,
+     2,
+     48,
+     77,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 23863,
+   "position": "intro",
+   "seed": 7102006,
+   "set": "Y",
+   "sha256": "93c684fdf7265e99f1efed68e82c0e368bb2c06521a00706c4419a1d815125f9"
+  },
+  "17_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "e3a7e16bb209fac66598423d5ffd9a833426fe872ba8c8107b7aab1154ec0eed",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     4381,
+     2,
+     68,
+     78,
+     64,
+     0,
+     0
+    ],
+    [
+     15249,
+     4317,
+     0,
+     46,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 25596,
+   "position": "intro",
+   "seed": 7102001,
+   "set": "Y",
+   "sha256": "2161780d2e8bf7320eefeefa953b80086c9a7f0e7caa9538c8d0a8b0694e786b"
+  },
+  "18_duet.wav": {
+   "control_name": "12_duet.wav",
+   "ctl2_sha256": "92d9cd2cdc874792ebbaaa2c4a2f28998f4c0c2cf2d9743b2ae438addd84ff1f",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     4269,
+     0,
+     59,
+     76,
+     64,
+     0,
+     0
+    ],
+    [
+     13217,
+     4317,
+     3,
+     36,
+     83,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 23625,
+   "position": "intro",
+   "seed": 4101012,
+   "set": "Y",
+   "sha256": "2d954d3a989535bdd587d11e8408ff1e316b4779f5c114dd878166d408a254fb"
+  },
+  "19_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "38ad0df51c064a2f69a76784399dd6112481acc3724a7d91d3dbcdfdec1cfa91",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     474326,
+     3229,
+     2,
+     81,
+     100,
+     64,
+     0,
+     0
+    ],
+    [
+     482477,
+     6813,
+     3,
+     45,
+     81,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102009,
+   "set": "X",
+   "sha256": "f0f2e99eea5c8030fe3dd510e0fced9d0ed328d9d3f8d88d652d77fba33300c7"
+  },
+  "20_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "41839d812077c4d0bdf736d8dd335d779dfc848a78a9a59139c68f6336caeeb6",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     481115,
+     6365,
+     1,
+     66,
+     99,
+     64,
+     0,
+     0
+    ],
+    [
+     492018,
+     3485,
+     3,
+     47,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102008,
+   "set": "X",
+   "sha256": "0f3adf0eb705fbac46a1da00b34244a71fa6950f06876b31134cfd9ff17fd6f1"
+  },
+  "21_duet.wav": {
+   "control_name": "06_duet.wav",
+   "ctl2_sha256": "6f84b488b86dd3182230c80665c1cbe1657e5ef827e52a9faa9b8914a49d5a38",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     2477,
+     2,
+     78,
+     95,
+     64,
+     0,
+     0
+    ],
+    [
+     11809,
+     6429,
+     1,
+     49,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 24003,
+   "position": "intro",
+   "seed": 4101006,
+   "set": "Y",
+   "sha256": "bca5b25bf69f9aa11e39050ccddc8b009cb4c04c0173433983bf48b17708f5e7"
+  },
+  "22_duet.wav": {
+   "control_name": null,
+   "ctl2_sha256": "87122d4ba24cc231172b49d4053a5a9198c6ce9f6eaf50b25d184cc4c2f5f3bc",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     4317,
+     3,
+     75,
+     78,
+     64,
+     0,
+     0
+    ],
+    [
+     13649,
+     3261,
+     0,
+     49,
+     84,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 24003,
+   "position": "intro",
+   "seed": 7102003,
+   "set": "Y",
+   "sha256": "2ac52405d7cc5b5f5d99d684cefb5171a1c8afadaaf17671cb6518e4f9c7c1c9"
+  },
+  "23_duet.wav": {
+   "control_name": "11_duet.wav",
+   "ctl2_sha256": "2cf0adcedc071046cf99fa625bac6d4cf1829afaeabb7792fb8f43aa5298fbe3",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     683396,
+     2477,
+     0,
+     62,
+     78,
+     64,
+     0,
+     0
+    ],
+    [
+     690411,
+     3485,
+     3,
+     45,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101011,
+   "set": "X",
+   "sha256": "c8a8b9c82c71b9ea84e4431e201035d75c156dce5b49820ff973b6700a1a26bc"
+  },
+  "24_duet.wav": {
+   "control_name": "05_duet.wav",
+   "ctl2_sha256": "01f8976e0cc01b509862817f66259d55954e1433223f5fc031a482126c498790",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     3261,
+     1,
+     68,
+     74,
+     64,
+     0,
+     0
+    ],
+    [
+     12593,
+     2477,
+     0,
+     45,
+     85,
+     64,
+     1,
+     0
+    ]
+   ],
+   "kind": "duet",
+   "music_shift": 21864,
+   "position": "intro",
+   "seed": 4101005,
+   "set": "Y",
+   "sha256": "a9da2aae6de744559308b86afdf54ea817750fd9fd54251a34afde40b8503768"
+  },
+  "25_full.wav": {
+   "control_name": "21_full.wav",
+   "ctl2_sha256": "ffebf7c9c0170d10bf060ea1527071454c5008e2091748a2ee1e37852ec41069",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     3357,
+     3,
+     75,
+     85,
+     64,
+     0,
+     0
+    ],
+    [
+     14225,
+     4317,
+     1,
+     44,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     23208,
+     2281,
+     3,
+     33,
+     114,
+     64,
+     2,
+     0
+    ],
+    [
+     30027,
+     1140,
+     5,
+     0,
+     78,
+     64,
+     3,
+     0
+    ],
+    [
+     35705,
+     570,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ],
+    [
+     40717,
+     6301,
+     2,
+     63,
+     30,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 57025,
+   "position": "intro",
+   "seed": 4101021,
+   "set": "Y",
+   "sha256": "9d154f4b16fadf8b9f7e7790afaef2f452a7c4c9538b02130dd0d1ec4307b2a4"
+  },
+  "26_full.wav": {
+   "control_name": "17_full.wav",
+   "ctl2_sha256": "bdee9f6662ad1b0485b1b13b7470ffa9c9237a232344ddc9daade464a1a39683",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     504239,
+     2589,
+     3,
+     64,
+     96,
+     64,
+     0,
+     0
+    ],
+    [
+     511494,
+     4765,
+     0,
+     45,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     521181,
+     2604,
+     3,
+     35,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     528323,
+     1302,
+     5,
+     0,
+     79,
+     64,
+     3,
+     0
+    ],
+    [
+     534163,
+     651,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ],
+    [
+     539256,
+     10397,
+     2,
+     67,
+     30,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101017,
+   "set": "X",
+   "sha256": "7f791c82af5b711606a6506c58fdf0e467fe71b0b8635d4d554946cdfd04419d"
+  },
+  "27_full.wav": {
+   "control_name": "15_full.wav",
+   "ctl2_sha256": "694637bacf89fbe7327e563550829575ad68092cbe79162014a3ae0406f9f0bf",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     614458,
+     6317,
+     2,
+     64,
+     105,
+     64,
+     0,
+     0
+    ],
+    [
+     626209,
+     3485,
+     3,
+     37,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     634360,
+     2379,
+     3,
+     35,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     641213,
+     1189,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     646876,
+     594,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ],
+    [
+     651912,
+     6301,
+     2,
+     64,
+     30,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101015,
+   "set": "X",
+   "sha256": "e34b0ebbedcfd8264c39952441fbedc4f286c8fe00e182e59cc7fca41b673b85"
+  },
+  "28_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "af53e761e01e3ef4fafea85c57ff1356c0d0b02e1ff71eaf350a3a634b1359ea",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     4317,
+     3,
+     68,
+     84,
+     64,
+     0,
+     0
+    ],
+    [
+     14161,
+     3293,
+     2,
+     39,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     22376,
+     3716,
+     3,
+     36,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     30566,
+     1858,
+     5,
+     0,
+     79,
+     64,
+     3,
+     0
+    ],
+    [
+     36962,
+     929,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 44592,
+   "position": "intro",
+   "seed": 7102010,
+   "set": "Y",
+   "sha256": "d51c99b00eeeb444c07b5fe4fa74802466307f5383aa57b559a7fe6de0b0ecc1"
+  },
+  "29_full.wav": {
+   "control_name": "19_full.wav",
+   "ctl2_sha256": "59c2c4d319e21da1720123c533514516d4da6daf3c4b6ba7e6fea74eac6bafdf",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     3293,
+     0,
+     71,
+     84,
+     64,
+     0,
+     0
+    ],
+    [
+     13137,
+     6429,
+     1,
+     44,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     24232,
+     3307,
+     3,
+     36,
+     114,
+     64,
+     2,
+     0
+    ],
+    [
+     32077,
+     1653,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     38204,
+     826,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ],
+    [
+     43472,
+     5277,
+     2,
+     51,
+     30,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 59526,
+   "position": "intro",
+   "seed": 4101019,
+   "set": "Y",
+   "sha256": "ef4fff694c380f6fb188625c4316f4e9959b506d3cd2919ee26b00e845cf0274"
+  },
+  "30_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "5e2e7197757d7077fb999376bdd9b200b45ac5b9ebc37adf3de87c452e759db9",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     530085,
+     4269,
+     0,
+     70,
+     87,
+     64,
+     0,
+     0
+    ],
+    [
+     539276,
+     6317,
+     3,
+     51,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     550259,
+     2733,
+     3,
+     33,
+     114,
+     64,
+     2,
+     0
+    ],
+    [
+     557466,
+     1366,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     563370,
+     683,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102011,
+   "set": "X",
+   "sha256": "1d489d848c6f0d2b9af8301f5ece8f862691a5dbde2870f14e35eba1dd218659"
+  },
+  "31_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "12e0f47509095bb3759e0eb333a40e6842655160cd0638f42c516fe0961e6df2",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     549818,
+     4317,
+     1,
+     70,
+     93,
+     64,
+     0,
+     0
+    ],
+    [
+     558673,
+     2525,
+     3,
+     51,
+     84,
+     64,
+     1,
+     0
+    ],
+    [
+     565864,
+     2431,
+     3,
+     33,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     572833,
+     1215,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     578586,
+     607,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102016,
+   "set": "X",
+   "sha256": "fb6c731e8bc6d33b6752dd44589607ee0fc0ad3da502856e28f0bc45434e30fb"
+  },
+  "32_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "ec931a658703d3de34a2c26d9227353e42fc111ed79d4e31acc77002df236475",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     310103,
+     2973,
+     2,
+     68,
+     100,
+     64,
+     0,
+     0
+    ],
+    [
+     319534,
+     6333,
+     1,
+     47,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     332325,
+     2362,
+     3,
+     36,
+     113,
+     64,
+     2,
+     0
+    ],
+    [
+     339161,
+     1181,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     344816,
+     590,
+     5,
+     0,
+     39,
+     64,
+     4,
+     0
+    ],
+    [
+     349848,
+     7325,
+     2,
+     61,
+     29,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102014,
+   "set": "X",
+   "sha256": "2e845facf8429540987d6b29b86a15517fc4f2016a1ed5584845c69347e89577"
+  },
+  "33_full.wav": {
+   "control_name": "18_full.wav",
+   "ctl2_sha256": "43f48dddfd0a70d861c7d5759a84d34062555ea7f054fc4f4846aa50b02ca045",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     3485,
+     0,
+     70,
+     98,
+     64,
+     0,
+     0
+    ],
+    [
+     13329,
+     2733,
+     3,
+     51,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     21496,
+     2120,
+     3,
+     36,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     28154,
+     1060,
+     5,
+     0,
+     79,
+     64,
+     3,
+     0
+    ],
+    [
+     33752,
+     530,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 40280,
+   "position": "intro",
+   "seed": 4101018,
+   "set": "Y",
+   "sha256": "86190822eb553228a80fc4da1be7f770a80350c4fda2695d6c626b3d07bd082b"
+  },
+  "34_full.wav": {
+   "control_name": "20_full.wav",
+   "ctl2_sha256": "82c017b7d5839ff5a5cb2639bdfd1b25f2fd8bd1c0090a9816f3ca5dc53e3c9d",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     4410,
+     4381,
+     3,
+     66,
+     93,
+     64,
+     0,
+     0
+    ],
+    [
+     14225,
+     4765,
+     2,
+     45,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     23528,
+     2711,
+     3,
+     35,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     30713,
+     1355,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     36606,
+     677,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 43376,
+   "position": "intro",
+   "seed": 4101020,
+   "set": "Y",
+   "sha256": "6da5e65728a535a24a63f998f7d6b1ee7db3274385e7c0aba8fcdca624a3d7c8"
+  },
+  "35_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "70c3c68ea1c4fc8e9e642ec3075e386f63bd7b982a892c334bf0e707abdba0bd",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     2717,
+     2,
+     69,
+     79,
+     64,
+     0,
+     0
+    ],
+    [
+     11793,
+     6333,
+     3,
+     38,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     23048,
+     3675,
+     3,
+     36,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     31197,
+     1837,
+     5,
+     0,
+     79,
+     64,
+     3,
+     0
+    ],
+    [
+     37572,
+     918,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 44100,
+   "position": "intro",
+   "seed": 7102015,
+   "set": "Y",
+   "sha256": "84ebc3ffc0100821e45d8d8e3964cf3270d93fd4880660e5e6606c9ef07f4854"
+  },
+  "36_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "65d7115ae6b20453394d45631326ebb1d5280d8caa7bb6dc0114b24029a22c65",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     4410,
+     4381,
+     1,
+     68,
+     82,
+     64,
+     0,
+     0
+    ],
+    [
+     13457,
+     2589,
+     3,
+     47,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     22504,
+     2265,
+     3,
+     35,
+     114,
+     64,
+     2,
+     0
+    ],
+    [
+     29307,
+     1132,
+     5,
+     0,
+     78,
+     64,
+     3,
+     0
+    ],
+    [
+     34977,
+     566,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 40770,
+   "position": "intro",
+   "seed": 7102013,
+   "set": "Y",
+   "sha256": "a27b1039cfbca6bd7acce5361ea4617f31eaa98e6b3dc87b5b8ff25ba575b0ae"
+  },
+  "37_full.wav": {
+   "control_name": null,
+   "ctl2_sha256": "6cb8614f3eba623e74760b45df163cf36847bdac4e94cfec0280d184aa48bf1b",
+   "half": "separated",
+   "isolated_notes": [
+    [
+     370563,
+     2973,
+     3,
+     87,
+     87,
+     64,
+     0,
+     0
+    ],
+    [
+     378074,
+     3245,
+     0,
+     44,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     386241,
+     2851,
+     3,
+     33,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     393630,
+     1425,
+     5,
+     0,
+     80,
+     64,
+     3,
+     0
+    ],
+    [
+     399529,
+     712,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ],
+    [
+     404683,
+     7325,
+     2,
+     56,
+     30,
+     64,
+     5,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 7102012,
+   "set": "X",
+   "sha256": "ecf7fa3c6824925a79be6ea7d67dac978c81c3223b52aae4fa83c18201832eae"
+  },
+  "38_full.wav": {
+   "control_name": "16_full.wav",
+   "ctl2_sha256": "b4facdbef5250f48746adf6d9b6c7f68a1a5850638931d3b4e761a405815e180",
+   "half": "plain",
+   "isolated_notes": [
+    [
+     396054,
+     6333,
+     3,
+     92,
+     102,
+     64,
+     0,
+     0
+    ],
+    [
+     407053,
+     2589,
+     2,
+     42,
+     85,
+     64,
+     1,
+     0
+    ],
+    [
+     414308,
+     2450,
+     3,
+     33,
+     115,
+     64,
+     2,
+     0
+    ],
+    [
+     421232,
+     1225,
+     5,
+     0,
+     78,
+     64,
+     3,
+     0
+    ],
+    [
+     426931,
+     612,
+     5,
+     0,
+     40,
+     64,
+     4,
+     0
+    ]
+   ],
+   "kind": "full",
+   "music_shift": 0,
+   "position": "outro",
+   "seed": 4101016,
+   "set": "X",
+   "sha256": "f93b8f27c0b016661cd3eb503800aca5a1f3450a9c3123ce42954719c16a0c93"
+  }
+ },
+ "isolated_note_rule": "Every duet and full file gets one isolated note per preset, in preset order, either before the music (intro) or after it (outro). Each isolated note copies the preset's loudest note in the file (earliest on ties: instrument, pitch, velocity, pan, detune). Length: A + D + hold_after_decay when S > 0, so the decay knee, the sustain and the full release are heard; when S = 0 the release starts from silence after A + D, so the note keeps the preset's own note length in the file (one length per preset, asserted), and shows what the file's notes show. Notes are gap samples apart and gap samples from the music; an intro moves the music by a whole number of 16th-note ticks. Solos are unchanged. Sets X and Y split every (half, kind) stratum in two by one seeded shuffle; a 7-file stratum gives 4 to one set, chosen by the same generator so that the two sets have equal size.",
+ "plain_rule": "all 5 solos and all 10 duets of the control; of its 25 full files, the first 7 by index (15_full..21_full). Fixed by index, without reading any trial's result on them.",
+ "separated_offsets_16th_of_tick": {
+  "bass": 8,
+  "hat": 2,
+  "kick": 10,
+  "lead": 0,
+  "pad": [
+   3,
+   7,
+   11
+  ],
+  "snare": 18
+ },
+ "sets": {
+  "X": "outro",
+  "Y": "intro"
+ }
+}

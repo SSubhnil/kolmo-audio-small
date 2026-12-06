@@ -1,0 +1,142 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the blog post given as the preferred citation. To cite the code itself, use the metadata of this file."
+type: software
+title: "kolmo-audio-small: a small audio reverse-engineering task for studying coding-agent failures"
+abstract: "Tasks, builders, reference solver, harness configurations and analysis scripts of a study of coding agents on a small audio reverse-engineering task. The agent receives audio files and the source of the synthesiser that rendered them, and must recover every file's parameters so that its program regenerates each file byte for byte."
+authors:
+  - family-names: Subhnil
+    given-names: Shubham
+repository-code: "https://github.com/SSubhnil/kolmo-audio-small"
+url: "https://github.com/SSubhnil/kolmo-audio-small"
+license: MIT
+keywords:
+  - coding agents
+  - long-horizon tasks
+  - agent trajectories
+  - reverse engineering
+  - program synthesis
+preferred-citation:
+  type: blog
+  authors:
+    - family-names: Subhnil
+      given-names: Shubham
+  title: "A long-horizon failure of coding agents, made small enough to study"
+  year: 2026
+  month: 12
+  notes: "Blog post"
+references:
+  - type: data
+    authors:
+      - family-names: Subhnil
+        given-names: Shubham
+    title: "kolmo-audio-small (dataset)"
+    year: 2026
+    publisher:
+      name: "Hugging Face"
+    license: CC-BY-4.0
+    url: "https://huggingface.co/datasets/ssubhnil/kolmo-audio-small"
+  - type: generic
+    authors:
+      - family-names: Kondra
+        given-names: Rishyanth
+      - family-names: Mhatre
+        given-names: Sanket
+      - family-names: Kumar
+        given-names: Akshit
+      - family-names: Chu
+        given-names: Evan
+      - family-names: Ahmad
+        given-names: Bilal Bakht
+      - family-names: Nangia
+        given-names: Ayush
+      - family-names: Agarwal
+        given-names: Rajan
+      - family-names: Dasgupta
+        given-names: Arpan
+      - family-names: Sinha
+        given-names: Animesh
+      - family-names: Sridharan
+        given-names: Bhuvanesh
+      - family-names: Dave
+        given-names: Krupa
+      - family-names: Graham
+        given-names: Brendan
+      - family-names: Song
+        given-names: Guanyu
+      - family-names: Rahul
+        given-names: Anirudh
+      - family-names: Lim
+        given-names: Wei Hern
+      - family-names: Thangamuthu
+        given-names: Abishek
+      - family-names: Singh
+        given-names: Ramneet
+      - family-names: Liu
+        given-names: Danna
+      - family-names: Pour
+        given-names: Navid
+      - family-names: Chen
+        given-names: Calvin
+      - family-names: Mattern
+        given-names: Justus
+    title: "FrontierSWE v2: Testing Coding Agents at the Frontier of Software Engineering"
+    year: 2026
+    url: "https://www.frontierswe.com/tasks/audio-compression-csound"
+    repository: "https://github.com/Proximal-Labs/frontier-swe-v2"
+    notes: "Source of the task idea (task: Kolmogorov Audio Compression). No FrontierSWE code, data or text is included."
+  - type: conference-paper
+    authors:
+      - family-names: Yoran
+        given-names: Ori
+      - family-names: Zheng
+        given-names: Kunhao
+      - family-names: Gloeckle
+        given-names: Fabian
+      - family-names: Gehring
+        given-names: Jonas
+      - family-names: Synnaeve
+        given-names: Gabriel
+      - family-names: Cohen
+        given-names: Taco
+    title: "The KoLMogorov Test: Compression by Code Generation"
+    collection-title: "International Conference on Learning Representations (ICLR)"
+    year: 2025
+    url: "https://arxiv.org/abs/2503.13992"
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2503.13992"
+  - type: conference-paper
+    authors:
+      - family-names: Yang
+        given-names: John
+      - family-names: Jimenez
+        given-names: Carlos E.
+      - family-names: Wettig
+        given-names: Alexander
+      - family-names: Lieret
+        given-names: Kilian
+      - family-names: Yao
+        given-names: Shunyu
+      - family-names: Narasimhan
+        given-names: Karthik R.
+      - family-names: Press
+        given-names: Ofir
+    title: "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering"
+    collection-title: "Advances in Neural Information Processing Systems (NeurIPS)"
+    year: 2024
+    url: "https://arxiv.org/abs/2405.15793"
+    notes: "The citation that mini-swe-agent asks for (https://github.com/SWE-agent/mini-swe-agent). Version 2.4.6 of mini-swe-agent was used."
+  - type: software
+    authors:
+      - name: "Harbor Framework Team"
+    title: "Harbor: A framework for evaluating and optimizing agents and models in container environments"
+    year: 2026
+    doi: "10.5281/zenodo.20953922"
+    notes: "Concept DOI. Version 0.15.0 was used."
+  - type: software
+    authors:
+      - name: "OpenCode contributors"
+    title: "OpenCode"
+    year: 2026
+    url: "https://opencode.ai"
+    repository-code: "https://github.com/anomalyco/opencode"

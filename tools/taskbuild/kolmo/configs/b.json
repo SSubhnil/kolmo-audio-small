@@ -1,0 +1,11 @@
+{
+  "name": "kolmo-audio-b",
+  "seed": 4202,
+  "instruments": ["square", "saw", "triangle", "sine", "fm", "noise"],
+  "features": {"fm": true, "echo": true, "stereo": false, "vibrato": false, "detune": false, "kit": false},
+  "extras": ["pad"],
+  "files": {"solo": 6, "duet": 10, "full": 24},
+  "duration_s": [12, 32],
+  "tempo": [84, 156],
+  "grammar_depth": 2
+}

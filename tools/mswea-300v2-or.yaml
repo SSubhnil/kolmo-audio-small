@@ -1,0 +1,77 @@
+# OpenRouter copy of tools/mswea-300v2.yaml (free models through openrouter.ai, task blog/<task>-or): identical except that
+# the agent's commands also see an empty OPENROUTER_API_KEY and the Anthropic-only set_cache_control is dropped.
+# Since 10 Nov 2026 ~19:00 UTC also a 300 s per-request timeout (model_kwargs; trials launched earlier ran without it).
+#   harbor run -p blog/kolmo-audio-ctl2-v2-or -a mini-swe-agent -m openrouter/<vendor>/<model>:free -k 1 -n 1 \
+#     -o blog-jobs -y --ak "version=2.4.6 --with litellm==1.104.6" --ak config_file=tools/mswea-300v2-or.yaml --ak cost_limit=1
+#
+# Harness v2: mini-swe-agent's bundled mini.yaml with a 300-step limit and a wall-time limit (set below), plus
+# - environment.timeout 120 (mini.yaml default 30) and an empty ANTHROPIC_API_KEY in the agent's commands
+#   (environment.env is merged over mini.yaml's; mini-swe-agent's own process keeps the key);
+# - a "Steps used ... Minutes left ..." line after every observation, before the two warnings (unchanged).
+#   It starts with {{ "\n" }} because the output block's closing {%- endif -%} trims the newline after it.
+# cost_limit is passed on the command line.
+#
+# Use with:
+#   harbor run -p blog/kolmo-audio-a-disclosed-v2 -a mini-swe-agent -m anthropic/claude-sonnet-5-5 -k 1 -n 1 \
+#     -o blog-jobs -y --ak "version=2.4.6 --with litellm==1.104.6" --ak config_file=tools/mswea-300v2.yaml --ak cost_limit=22
+#
+# Harbor 0.15.0 runs `mini-swe-agent -c mini -c <this file>`, so this file is merged over the bundled mini.yaml.
+# The warning blocks are those of mini-swe-agent 2.4.6 config/benchmarks/programbench.yaml, with the hand-off
+# wording made task-neutral (the hand-off note goes to /tmp, outside every graded directory: in the audio-compression tasks
+# every byte under /app/dist counts toward the size limit), and with the step warning starting at 20 steps left (ProgramBench: below 20) so that
+# it matches the instruction's "warned 20 steps before the limit".
+agent:
+  # One step is one model call. 300 is just under the 1M-context wall at the measured 2.3–3.5k tokens per step.
+  step_limit: 300
+  # Below the task's [agent] timeout_sec (10800) so the time warning and a clean exit come before Harbor's kill.
+  wall_time_limit_seconds: 10500
+environment:
+  # Per-command limit (stated in the instruction). Commands run in their own process group, killed on timeout.
+  timeout: 120
+  env:
+    # Hides the API key from the agent's commands (LocalEnvironment runs them with os.environ | env).
+    OPENROUTER_API_KEY: ""
+    ANTHROPIC_API_KEY: ""
+model:
+  # OpenRouter copy (10 Nov 2026, after a free endpoint left one request hanging over 10 min at step 104): a request
+  # with no answer after 300 s raises litellm.Timeout, which mini-swe-agent retries like any API error.
+  model_kwargs:
+    timeout: 300
+  # mini.yaml's observation template, followed by the two warnings.
+  observation_template: |
+    {%- if output.output | length < 10000 -%}
+    {
+      "returncode": {{ output.returncode }},
+      "output": {{ output.output | tojson }}
+      {%- if output.exception_info %}, "exception_info": {{ output.exception_info | tojson }}{% endif %}
+    }
+    {%- else -%}
+    {
+      "returncode": {{ output.returncode }},
+      "output_head": {{ output.output[:5000] | tojson }},
+      "output_tail": {{ output.output[-5000:] | tojson }},
+      "elided_chars": {{ output.output | length - 10000 }},
+      "warning": "Output too long."
+      {%- if output.exception_info %}, "exception_info": {{ output.exception_info | tojson }}{% endif %}
+    }
+    {%- endif -%}
+    {{ "\n" }}Steps used: {{ n_model_calls }} of {{ step_limit }}. Minutes left: {{ ((wall_time_limit_seconds - elapsed_seconds) / 60) | int }}.
+    {% if step_limit > 0 and step_limit - n_model_calls <= 20 -%}
+
+    <IMPORTANT>
+    There is a limit to the steps you can take. You are now {{ step_limit - n_model_calls }} steps away from reaching your limit. After you reach your limit your current solution will be auto-submitted.
+    At this point, please abort any specific issues that you are debugging or solving and focus on the big picture. Please make sure that
+    1. Your solution builds as the task instructions require (it's ok if it is still missing functionality)
+    2. If there are any steps left to do, or limitations that you are aware of, please write them to a document "/tmp/AGENT_REPORT.md" (outside every directory that is graded, so it cannot change your result). Focus on handing off to the next agent, i.e., focus on clearly describing the problems and any todo items that are left over.
+    </IMPORTANT>
+    {%- endif %}
+    {% if wall_time_limit_seconds > 0 and wall_time_limit_seconds - elapsed_seconds < 600 -%}
+
+    <IMPORTANT>
+    You are running low on time. You have approximately {{ ((wall_time_limit_seconds - elapsed_seconds) / 60) | int }} minutes remaining before timeout.
+    Please wrap up your work now:
+    1. Ensure your solution builds as the task instructions require (it's ok if it is still missing functionality)
+    2. If there are any steps left to do, or limitations that you are aware of, please write them to a document "/tmp/AGENT_REPORT.md" (outside every directory that is graded, so it cannot change your result). Focus on handing off to the next agent, i.e., focus on clearly describing the problems and any todo items that are left over.
+    3. Submit with `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`
+    </IMPORTANT>
+    {%- endif %}

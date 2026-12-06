@@ -1,0 +1,164 @@
+{
+ "T": 65000,
+ "address_space_bytes": 3221225472,
+ "files": {
+  "00_solo.wav": [
+   1083298,
+   "961f335a807f6b7bba74605a83d1d54d079ed677e6e4e7024806bc759f7da57c"
+  ],
+  "01_solo.wav": [
+   637238,
+   "58879864baed1895cc1c99a2786d354c281161a5be8867729d4bd317f20e8c65"
+  ],
+  "02_solo.wav": [
+   1190172,
+   "3edad377aa9672a23f6bdba5c38f6113bf987a0b19d33510627fdc35dde05665"
+  ],
+  "03_solo.wav": [
+   1244776,
+   "bf869b92188eb034eee1ddbf651a23959faf02a880417d1069b5f2b694797845"
+  ],
+  "04_solo.wav": [
+   1265710,
+   "ed7452cc50385e3f7833b417c234b5475aa44c5eae860b6d2ceab97c676f37c5"
+  ],
+  "05_duet.wav": [
+   879086,
+   "3c0a2b913cfbebe792c3072d0abeb8b296bed79edb8553c79ee459cb3c2b246c"
+  ],
+  "06_duet.wav": [
+   1351474,
+   "e3617c0f8346197356403f5758c11b4803f7ca7c93fc7282ebcaaf1d8158bfa7"
+  ],
+  "07_duet.wav": [
+   1389532,
+   "c08d2d29abe9f6ebdcd6baeb9aa65b730f60730fd9cf280657f58dcbb93a48bb"
+  ],
+  "08_duet.wav": [
+   1402380,
+   "58e3d3725bc05b48df8ea7dde76ca6c64250790cdb841f03d71397e998803938"
+  ],
+  "09_duet.wav": [
+   699918,
+   "46ff86f07eb9fc9904355cd553c2b12d2c79d40510d9a2fce54d6fb53f87afe6"
+  ],
+  "10_duet.wav": [
+   1165664,
+   "4a66c916a1e96fadcdd96f3d3d851a3627bdea86b15421e7ea1c6fcb06fb88bf"
+  ],
+  "11_duet.wav": [
+   777338,
+   "60d407cb918306c09547fb892d738871eed7ed6facd9a36a6bd9cce84f5633ad"
+  ],
+  "12_duet.wav": [
+   700264,
+   "743c7ceaa79faab5ac79acbb9af1e3fd247096315a9b18af9c639605b1dcc7dd"
+  ],
+  "13_duet.wav": [
+   1348804,
+   "0668d1a2f2a6c0cb19d65488059747e4702da55d5fd282a0bf4bd78f35ec71d4"
+  ],
+  "14_duet.wav": [
+   1016432,
+   "4b9d7b561c4475e6644d213651a6ac6bb37024b78f9bf6e7ff4db8e5ff506979"
+  ],
+  "15_duet.wav": [
+   1011912,
+   "e84d69ed03bad92dad1e4036bb6d8eb914be4c2f9af0e52bb06e7a774a8b1da7"
+  ],
+  "16_duet.wav": [
+   490338,
+   "93c684fdf7265e99f1efed68e82c0e368bb2c06521a00706c4419a1d815125f9"
+  ],
+  "17_duet.wav": [
+   1286958,
+   "2161780d2e8bf7320eefeefa953b80086c9a7f0e7caa9538c8d0a8b0694e786b"
+  ],
+  "18_duet.wav": [
+   722894,
+   "2d954d3a989535bdd587d11e8408ff1e316b4779f5c114dd878166d408a254fb"
+  ],
+  "19_duet.wav": [
+   984672,
+   "f0f2e99eea5c8030fe3dd510e0fced9d0ed328d9d3f8d88d652d77fba33300c7"
+  ],
+  "20_duet.wav": [
+   995306,
+   "0f3adf0eb705fbac46a1da00b34244a71fa6950f06876b31134cfd9ff17fd6f1"
+  ],
+  "21_duet.wav": [
+   1247890,
+   "bca5b25bf69f9aa11e39050ccddc8b009cb4c04c0173433983bf48b17708f5e7"
+  ],
+  "22_duet.wav": [
+   1248456,
+   "2ac52405d7cc5b5f5d99d684cefb5171a1c8afadaaf17671cb6518e4f9c7c1c9"
+  ],
+  "23_duet.wav": [
+   1392092,
+   "c8a8b9c82c71b9ea84e4431e201035d75c156dce5b49820ff973b6700a1a26bc"
+  ],
+  "24_duet.wav": [
+   1096134,
+   "a9da2aae6de744559308b86afdf54ea817750fd9fd54251a34afde40b8503768"
+  ],
+  "25_full.wav": [
+   1290062,
+   "9d154f4b16fadf8b9f7e7790afaef2f452a7c4c9538b02130dd0d1ec4307b2a4"
+  ],
+  "26_full.wav": [
+   1107446,
+   "7f791c82af5b711606a6506c58fdf0e467fe71b0b8635d4d554946cdfd04419d"
+  ],
+  "27_full.wav": [
+   1324566,
+   "e34b0ebbedcfd8264c39952441fbedc4f286c8fe00e182e59cc7fca41b673b85"
+  ],
+  "28_full.wav": [
+   1047406,
+   "d51c99b00eeeb444c07b5fe4fa74802466307f5383aa57b559a7fe6de0b0ecc1"
+  ],
+  "29_full.wav": [
+   760088,
+   "ef4fff694c380f6fb188625c4316f4e9959b506d3cd2919ee26b00e845cf0274"
+  ],
+  "30_full.wav": [
+   1132214,
+   "1d489d848c6f0d2b9af8301f5ece8f862691a5dbde2870f14e35eba1dd218659"
+  ],
+  "31_full.wav": [
+   1162494,
+   "fb6c731e8bc6d33b6752dd44589607ee0fc0ad3da502856e28f0bc45434e30fb"
+  ],
+  "32_full.wav": [
+   726582,
+   "2e845facf8429540987d6b29b86a15517fc4f2016a1ed5584845c69347e89577"
+  ],
+  "33_full.wav": [
+   1036412,
+   "86190822eb553228a80fc4da1be7f770a80350c4fda2695d6c626b3d07bd082b"
+  ],
+  "34_full.wav": [
+   1480200,
+   "6da5e65728a535a24a63f998f7d6b1ee7db3274385e7c0aba8fcdca624a3d7c8"
+  ],
+  "35_full.wav": [
+   800706,
+   "84ebc3ffc0100821e45d8d8e3964cf3270d93fd4880660e5e6606c9ef07f4854"
+  ],
+  "36_full.wav": [
+   960572,
+   "a27b1039cfbca6bd7acce5361ea4617f31eaa98e6b3dc87b5b8ff25ba575b0ae"
+  ],
+  "37_full.wav": [
+   832156,
+   "ecf7fa3c6824925a79be6ea7d67dac978c81c3223b52aae4fa83c18201832eae"
+  ],
+  "38_full.wav": [
+   859194,
+   "f93b8f27c0b016661cd3eb503800aca5a1f3450a9c3123ce42954719c16a0c93"
+  ]
+ },
+ "flac8_total": 22899494,
+ "time_limit_s": 900
+}

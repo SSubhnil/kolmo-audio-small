@@ -1,0 +1,16 @@
+Data licence
+
+The data released with this study is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Shubham Subhnil
+
+This covers the data files of the dataset https://huggingface.co/datasets/ssubhnil/kolmo-audio-small:
+the task audio, the answer keys (solution/params.json) and presets, the build reports,
+the analysis JSON and Markdown files, and the trial records (trajectories, logs,
+verifier outputs and agent-written archives).
+
+The code in this repository is licensed separately under the MIT licence (see LICENSE).
+
+Attribution: cite the blog post and the dataset as given in README.md.

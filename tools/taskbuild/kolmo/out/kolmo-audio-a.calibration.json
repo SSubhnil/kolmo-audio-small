@@ -1,0 +1,71 @@
+{
+ "config": {
+  "name": "kolmo-audio-a",
+  "seed": 4101,
+  "instruments": [
+   "square",
+   "saw",
+   "triangle",
+   "sine",
+   "noise"
+  ],
+  "features": {
+   "fm": false,
+   "echo": false,
+   "stereo": false,
+   "vibrato": false,
+   "detune": false,
+   "kit": false
+  },
+  "extras": [
+   "pad"
+  ],
+  "files": {
+   "solo": 5,
+   "duet": 10,
+   "full": 25
+  },
+  "duration_s": [
+   12,
+   32
+  ],
+  "tempo": [
+   84,
+   156
+  ],
+  "grammar_depth": 2,
+  "solo_noise_full_decay": true,
+  "solution_from_sources": true
+ },
+ "files": 40,
+ "raw_wav_bytes": 41690366,
+ "events": 7683,
+ "answer_key_bytes": 23508,
+ "T": 71000,
+ "generic": {
+  "flac8": 24940282,
+  "xz9e": 27185260,
+  "zstd22": 30400993,
+  "brotli11": 27548782
+ },
+ "explicit_notes_json_xz_plus_plain_synth": 44554,
+ "partial_note_dictionary": 8354304,
+ "partial_note_dictionary_unique_voices": 1154,
+ "partial_envelope_low8_dropped": 5582962,
+ "partial_one_instrument_as_residual": {
+  "square": 1088986,
+  "saw": 5372694,
+  "triangle": 15234858,
+  "sine": 5696754,
+  "noise": 790890
+ },
+ "time_limit_s": 900,
+ "address_space_bytes": 3221225472,
+ "lfsr_bit_coverage": {
+  "solo_max_index": 2407,
+  "solo_count": 2407,
+  "mix_max_index": 1924,
+  "mix_count": 1924,
+  "mix_not_in_solo": 0
+ }
+}

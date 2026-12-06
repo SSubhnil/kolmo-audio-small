@@ -1,0 +1,23 @@
+# Generated audio, answer keys and presets: published in the Hugging Face dataset
+# ssubhnil/kolmo-audio-small and regenerable from seeds with the builders.
+/blog/**/*.flac
+/blog/*/environment/audio/
+/blog/*/solution/params.json
+/blog/*-presets*/environment/presets/
+
+# Build reports and trial outputs (published in the dataset)
+/tools/taskbuild/kolmo_ctl2/out/
+/tools/gen/out/
+/blog-jobs/
+
+# Secrets: never commit
+.env
+.env.*
+
+# JSON-lines files (transcripts, raw tool output)
+*.jsonl
+
+# Python and OS noise
+__pycache__/
+*.pyc
+.DS_Store

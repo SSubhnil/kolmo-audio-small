@@ -1,0 +1,62 @@
+{
+ "config": {
+  "name": "kolmo-audio-c",
+  "seed": 4303,
+  "instruments": [
+   "square",
+   "saw",
+   "triangle",
+   "sine",
+   "noise"
+  ],
+  "features": {
+   "fm": false,
+   "echo": false,
+   "stereo": true,
+   "vibrato": true,
+   "detune": true,
+   "kit": true
+  },
+  "extras": [
+   "pad"
+  ],
+  "files": {
+   "solo": 5,
+   "duet": 10,
+   "full": 25
+  },
+  "duration_s": [
+   12,
+   32
+  ],
+  "tempo": [
+   84,
+   156
+  ],
+  "grammar_depth": 3
+ },
+ "files": 40,
+ "raw_wav_bytes": 58882748,
+ "events": 7739,
+ "answer_key_bytes": 27444,
+ "T": 83000,
+ "generic": {
+  "flac8": 35547294,
+  "xz9e": 40086184,
+  "zstd22": 43737740,
+  "brotli11": 39281220
+ },
+ "explicit_notes_json_xz_plus_plain_synth": 48230,
+ "partial_note_dictionary": 11148480,
+ "partial_note_dictionary_unique_voices": 1687,
+ "partial_envelope_low8_dropped": 5000678,
+ "partial_one_instrument_as_residual": {
+  "square": 1389294,
+  "saw": 6505834,
+  "triangle": 15732186,
+  "sine": 4123966,
+  "noise": 105278
+ },
+ "time_limit_s": 900,
+ "address_space_bytes": 3221225472
+}

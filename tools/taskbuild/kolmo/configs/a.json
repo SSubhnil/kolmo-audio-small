@@ -1,0 +1,13 @@
+{
+  "name": "kolmo-audio-a",
+  "seed": 4101,
+  "instruments": ["square", "saw", "triangle", "sine", "noise"],
+  "features": {"fm": false, "echo": false, "stereo": false, "vibrato": false, "detune": false, "kit": false},
+  "extras": ["pad"],
+  "files": {"solo": 5, "duet": 10, "full": 25},
+  "duration_s": [12, 32],
+  "tempo": [84, 156],
+  "grammar_depth": 2,
+  "solo_noise_full_decay": true,
+  "solution_from_sources": true
+}

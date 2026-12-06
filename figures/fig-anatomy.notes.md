@@ -1,0 +1,1 @@
+Time asleep is taken from the sleep in the agent's own commands and capped at the length of the step. Time asleep was 22% to 58% of the time used over the 23 trials, with a median of 40%. Waiting without a sleep command is not counted, so these shares are lower bounds.

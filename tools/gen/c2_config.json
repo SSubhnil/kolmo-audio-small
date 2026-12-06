@@ -1,0 +1,12 @@
+{
+  "source_task": "blog/kolmo-audio-ctl2-v2",
+  "ctl2_config": "tools/taskbuild/kolmo_ctl2/config.json",
+  "set_seed": 2511251,
+  "hold_after_decay": 2205,
+  "gap": 4410,
+  "builds": {
+    "kolmo-audio-ctl2-v2-c2a": {"X": "intro", "Y": "outro"},
+    "kolmo-audio-ctl2-v2-c2b": {"X": "outro", "Y": "intro"}
+  },
+  "rule": "Every duet and full file gets one isolated note per preset, in preset order, either before the music (intro) or after it (outro). Each isolated note copies the preset's loudest note in the file (earliest on ties: instrument, pitch, velocity, pan, detune). Length: A + D + hold_after_decay when S > 0, so the decay knee, the sustain and the full release are heard; when S = 0 the release starts from silence after A + D, so the note keeps the preset's own note length in the file (one length per preset, asserted), and shows what the file's notes show. Notes are gap samples apart and gap samples from the music; an intro moves the music by a whole number of 16th-note ticks. Solos are unchanged. Sets X and Y split every (half, kind) stratum in two by one seeded shuffle; a 7-file stratum gives 4 to one set, chosen by the same generator so that the two sets have equal size."
+}

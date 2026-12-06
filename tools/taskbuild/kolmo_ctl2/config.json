@@ -1,0 +1,10 @@
+{
+  "name": "kolmo-audio-ctl2-v2",
+  "control_task": "blog/kolmo-audio-a-disclosed-v2",
+  "grammar_config": "tools/taskbuild/kolmo/configs/a.json",
+  "control_seed": 4101,
+  "plain": {"solo": 5, "duet": 10, "full": 7},
+  "plain_rule": "all 5 solos and all 10 duets of the control; of its 25 full files, the first 7 by index (15_full..21_full). Fixed by index, without reading any trial's result on them.",
+  "separated": {"seed": 7102, "duet": 10, "full": 7},
+  "shuffle_seed": 39017
+}

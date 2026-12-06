@@ -1,0 +1,48 @@
+# Gateway-only egress for the task container (merged by Harbor after its base compose file).
+# main: only on the internal "sandbox" network (no route out); all HTTP(S) goes through egress.
+services:
+  main:
+    networks: [sandbox]
+    depends_on:
+      egress:
+        condition: service_healthy
+    environment:
+      HTTP_PROXY: http://egress:3128
+      HTTPS_PROXY: http://egress:3128
+      http_proxy: http://egress:3128
+      https_proxy: http://egress:3128
+      NO_PROXY: localhost,127.0.0.1
+      no_proxy: localhost,127.0.0.1
+      # Gateway base URL: with a compose file Harbor 0.15.0 uses task.toml [environment.env] only for
+      # compose interpolation, not as container env, so it is set here (same value as task.toml).
+      ANTHROPIC_BASE_URL: https://api.anthropic.com
+      ANTHROPIC_API_BASE: https://api.anthropic.com
+      # CA of the proxy's gateway inspection, appended to certifi's roots (written by the proxy at start)
+      SSL_CERT_FILE: /var/log/egress/ca-bundle.pem
+      REQUESTS_CA_BUNDLE: /var/log/egress/ca-bundle.pem
+      CURL_CA_BUNDLE: /var/log/egress/ca-bundle.pem
+    volumes:
+      - egress-log:/var/log/egress:ro
+  egress:
+    build:
+      context: ./egress
+    networks:
+      outside:
+        gw_priority: 100   # default route via the non-internal network (Docker Engine >= 28)
+      sandbox:
+        gw_priority: 0
+    environment:
+      GATEWAY_HOST: openrouter.ai
+    volumes:
+      - egress-log:/var/log/egress
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, socket; socket.create_connection(('127.0.0.1', 3128), 2); assert os.path.exists('/var/log/egress/ca-bundle.pem')"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+networks:
+  sandbox:
+    internal: true
+  outside: {}
+volumes:
+  egress-log: {}

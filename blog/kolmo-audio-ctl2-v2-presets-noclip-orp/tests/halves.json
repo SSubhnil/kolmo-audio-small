@@ -1,0 +1,330 @@
+{
+ "files": {
+  "00_solo.wav": {
+   "control_name": "00_solo.wav",
+   "half": "plain",
+   "kind": "solo",
+   "presets_orp_sha256": "961f335a807f6b7bba74605a83d1d54d079ed677e6e4e7024806bc759f7da57c",
+   "seed": 4101000,
+   "sha256": "961f335a807f6b7bba74605a83d1d54d079ed677e6e4e7024806bc759f7da57c"
+  },
+  "01_solo.wav": {
+   "control_name": "01_solo.wav",
+   "half": "plain",
+   "kind": "solo",
+   "presets_orp_sha256": "58879864baed1895cc1c99a2786d354c281161a5be8867729d4bd317f20e8c65",
+   "seed": 4101001,
+   "sha256": "58879864baed1895cc1c99a2786d354c281161a5be8867729d4bd317f20e8c65"
+  },
+  "02_solo.wav": {
+   "control_name": "02_solo.wav",
+   "half": "plain",
+   "kind": "solo",
+   "presets_orp_sha256": "3edad377aa9672a23f6bdba5c38f6113bf987a0b19d33510627fdc35dde05665",
+   "seed": 4101002,
+   "sha256": "3edad377aa9672a23f6bdba5c38f6113bf987a0b19d33510627fdc35dde05665"
+  },
+  "03_solo.wav": {
+   "control_name": "03_solo.wav",
+   "half": "plain",
+   "kind": "solo",
+   "presets_orp_sha256": "bf869b92188eb034eee1ddbf651a23959faf02a880417d1069b5f2b694797845",
+   "seed": 4101003,
+   "sha256": "bf869b92188eb034eee1ddbf651a23959faf02a880417d1069b5f2b694797845"
+  },
+  "04_solo.wav": {
+   "control_name": "04_solo.wav",
+   "half": "plain",
+   "kind": "solo",
+   "presets_orp_sha256": "ed7452cc50385e3f7833b417c234b5475aa44c5eae860b6d2ceab97c676f37c5",
+   "seed": 4101004,
+   "sha256": "ed7452cc50385e3f7833b417c234b5475aa44c5eae860b6d2ceab97c676f37c5"
+  },
+  "05_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "9b97ce0484cf2ce2c75899fbdf0f3690bb903994e8e174dfc1a8144ac048acf8",
+   "seed": 7102000,
+   "sha256": "9b97ce0484cf2ce2c75899fbdf0f3690bb903994e8e174dfc1a8144ac048acf8"
+  },
+  "06_duet.wav": {
+   "control_name": "10_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "a7521300cba52a8abfe09dd66383e833a91b3b3531a79f7a25abfb65bdd8c6d9",
+   "seed": 4101010,
+   "sha256": "a7521300cba52a8abfe09dd66383e833a91b3b3531a79f7a25abfb65bdd8c6d9"
+  },
+  "07_duet.wav": {
+   "control_name": "08_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "35462ad2359490841a18733ac79b484b84f4da6532af5c5b575118e87803fdf8",
+   "seed": 4101008,
+   "sha256": "35462ad2359490841a18733ac79b484b84f4da6532af5c5b575118e87803fdf8"
+  },
+  "08_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "2122e0afc4832dc82d5dd3586858785e5cbacbb94b6e724340e62a853992942f",
+   "seed": 7102004,
+   "sha256": "2122e0afc4832dc82d5dd3586858785e5cbacbb94b6e724340e62a853992942f"
+  },
+  "09_duet.wav": {
+   "control_name": "14_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "8469e2ee59b4f6a5d683486b6103d86d968c0af61975eab4d9ed91e32bd0bf86",
+   "seed": 4101014,
+   "sha256": "8469e2ee59b4f6a5d683486b6103d86d968c0af61975eab4d9ed91e32bd0bf86"
+  },
+  "10_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "ebea2a167e0c6c78014724d5ff3b5824691b85cadb27c819e03c6fe63cad3971",
+   "seed": 7102005,
+   "sha256": "ebea2a167e0c6c78014724d5ff3b5824691b85cadb27c819e03c6fe63cad3971"
+  },
+  "11_duet.wav": {
+   "control_name": "07_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "97664e4cdb68054c8165622236d78b3ed23706ce00c4c311f55877d44bf2f005",
+   "seed": 4101007,
+   "sha256": "97664e4cdb68054c8165622236d78b3ed23706ce00c4c311f55877d44bf2f005"
+  },
+  "12_duet.wav": {
+   "control_name": "09_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "b80d871ea7a7301694723a82eda347486e35cb8207f63f1b78bb49becabce17e",
+   "seed": 4101009,
+   "sha256": "b80d871ea7a7301694723a82eda347486e35cb8207f63f1b78bb49becabce17e"
+  },
+  "13_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "e05f75114fce623c08e19cd90cbbaf1c9d1fb6154d484a6752cf852e93477352",
+   "seed": 7102002,
+   "sha256": "e05f75114fce623c08e19cd90cbbaf1c9d1fb6154d484a6752cf852e93477352"
+  },
+  "14_duet.wav": {
+   "control_name": "13_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "8b8dc229547ff916886a1e99df3a7d2226068be7bd5ad22f8cbe3abd6c568d52",
+   "seed": 4101013,
+   "sha256": "8b8dc229547ff916886a1e99df3a7d2226068be7bd5ad22f8cbe3abd6c568d52"
+  },
+  "15_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "618d5207b1a893a8c974ba462fdff67d59069c762c8bda092ad677a90b0ca4a6",
+   "seed": 7102007,
+   "sha256": "618d5207b1a893a8c974ba462fdff67d59069c762c8bda092ad677a90b0ca4a6"
+  },
+  "16_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "1d9cb3cb6eb4c067afaa7bef977f628f9332f442230cea77cf50e926dba4457e",
+   "seed": 7102006,
+   "sha256": "1d9cb3cb6eb4c067afaa7bef977f628f9332f442230cea77cf50e926dba4457e"
+  },
+  "17_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "e3a7e16bb209fac66598423d5ffd9a833426fe872ba8c8107b7aab1154ec0eed",
+   "seed": 7102001,
+   "sha256": "e3a7e16bb209fac66598423d5ffd9a833426fe872ba8c8107b7aab1154ec0eed"
+  },
+  "18_duet.wav": {
+   "control_name": "12_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "92d9cd2cdc874792ebbaaa2c4a2f28998f4c0c2cf2d9743b2ae438addd84ff1f",
+   "seed": 4101012,
+   "sha256": "92d9cd2cdc874792ebbaaa2c4a2f28998f4c0c2cf2d9743b2ae438addd84ff1f"
+  },
+  "19_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "38ad0df51c064a2f69a76784399dd6112481acc3724a7d91d3dbcdfdec1cfa91",
+   "seed": 7102009,
+   "sha256": "38ad0df51c064a2f69a76784399dd6112481acc3724a7d91d3dbcdfdec1cfa91"
+  },
+  "20_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "41839d812077c4d0bdf736d8dd335d779dfc848a78a9a59139c68f6336caeeb6",
+   "seed": 7102008,
+   "sha256": "41839d812077c4d0bdf736d8dd335d779dfc848a78a9a59139c68f6336caeeb6"
+  },
+  "21_duet.wav": {
+   "control_name": "06_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "6f84b488b86dd3182230c80665c1cbe1657e5ef827e52a9faa9b8914a49d5a38",
+   "seed": 4101006,
+   "sha256": "6f84b488b86dd3182230c80665c1cbe1657e5ef827e52a9faa9b8914a49d5a38"
+  },
+  "22_duet.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "duet",
+   "presets_orp_sha256": "87122d4ba24cc231172b49d4053a5a9198c6ce9f6eaf50b25d184cc4c2f5f3bc",
+   "seed": 7102003,
+   "sha256": "87122d4ba24cc231172b49d4053a5a9198c6ce9f6eaf50b25d184cc4c2f5f3bc"
+  },
+  "23_duet.wav": {
+   "control_name": "11_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "2cf0adcedc071046cf99fa625bac6d4cf1829afaeabb7792fb8f43aa5298fbe3",
+   "seed": 4101011,
+   "sha256": "2cf0adcedc071046cf99fa625bac6d4cf1829afaeabb7792fb8f43aa5298fbe3"
+  },
+  "24_duet.wav": {
+   "control_name": "05_duet.wav",
+   "half": "plain",
+   "kind": "duet",
+   "presets_orp_sha256": "01f8976e0cc01b509862817f66259d55954e1433223f5fc031a482126c498790",
+   "seed": 4101005,
+   "sha256": "01f8976e0cc01b509862817f66259d55954e1433223f5fc031a482126c498790"
+  },
+  "25_full.wav": {
+   "control_name": "21_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "ffebf7c9c0170d10bf060ea1527071454c5008e2091748a2ee1e37852ec41069",
+   "seed": 4101021,
+   "sha256": "5bdd522b950adcfe07dfd04f2b8bbaf38c5069d9318456e304e7c097338e99ed"
+  },
+  "26_full.wav": {
+   "control_name": "17_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "bdee9f6662ad1b0485b1b13b7470ffa9c9237a232344ddc9daade464a1a39683",
+   "seed": 4101017,
+   "sha256": "ab8b6056412b9a8ff548f5b4d9acb071bddbdfd4313dbef3aea6b2cdaf4a17ba"
+  },
+  "27_full.wav": {
+   "control_name": "15_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "694637bacf89fbe7327e563550829575ad68092cbe79162014a3ae0406f9f0bf",
+   "seed": 4101015,
+   "sha256": "3c47ef4c56cde1770b6a69aca5ddc35cad9621b7484a67f9c8917f3d9c8f23ee"
+  },
+  "28_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "af53e761e01e3ef4fafea85c57ff1356c0d0b02e1ff71eaf350a3a634b1359ea",
+   "seed": 7102010,
+   "sha256": "6fa9728dbae1dadcebe0cd93ce9feec3e2eb95a0915ce3c2e177d8ade451360d"
+  },
+  "29_full.wav": {
+   "control_name": "19_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "59c2c4d319e21da1720123c533514516d4da6daf3c4b6ba7e6fea74eac6bafdf",
+   "seed": 4101019,
+   "sha256": "897963ac6ade0d4d79bc74aabf4c51fd26cd6ffa21399c126eb181ea43b80fb1"
+  },
+  "30_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "5e2e7197757d7077fb999376bdd9b200b45ac5b9ebc37adf3de87c452e759db9",
+   "seed": 7102011,
+   "sha256": "20de9393422a45fddfdb82e186e688dec202e54badebd66fae414d0e6dce17a1"
+  },
+  "31_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "12e0f47509095bb3759e0eb333a40e6842655160cd0638f42c516fe0961e6df2",
+   "seed": 7102016,
+   "sha256": "44c76d358ca37aeda61978ae32ef5149515c2e29efbbdc9cb9a44f0823484da5"
+  },
+  "32_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "ec931a658703d3de34a2c26d9227353e42fc111ed79d4e31acc77002df236475",
+   "seed": 7102014,
+   "sha256": "547e71bea6c3d8ad0d397d6b99dee87c96bfd151339b36f234fcc2ec5bb5752a"
+  },
+  "33_full.wav": {
+   "control_name": "18_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "43f48dddfd0a70d861c7d5759a84d34062555ea7f054fc4f4846aa50b02ca045",
+   "seed": 4101018,
+   "sha256": "6726db20f8980a092bd5f2355c518ad4fee25d454ddadcbac3c6bb1a4fb09600"
+  },
+  "34_full.wav": {
+   "control_name": "20_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "82c017b7d5839ff5a5cb2639bdfd1b25f2fd8bd1c0090a9816f3ca5dc53e3c9d",
+   "seed": 4101020,
+   "sha256": "c4856a397a83a91a813c50f9cd1320c4104391e3aeee6526bbb5d07edf8dc026"
+  },
+  "35_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "70c3c68ea1c4fc8e9e642ec3075e386f63bd7b982a892c334bf0e707abdba0bd",
+   "seed": 7102015,
+   "sha256": "2974219338828be3df43739f98d57315a9af6a148a57f4d6a6986e22a819527d"
+  },
+  "36_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "65d7115ae6b20453394d45631326ebb1d5280d8caa7bb6dc0114b24029a22c65",
+   "seed": 7102013,
+   "sha256": "0b05d29cca1a484b8fcdbf0dfd644ba700f662d03e6f790031eea4a12ca709c0"
+  },
+  "37_full.wav": {
+   "control_name": null,
+   "half": "separated",
+   "kind": "full",
+   "presets_orp_sha256": "6cb8614f3eba623e74760b45df163cf36847bdac4e94cfec0280d184aa48bf1b",
+   "seed": 7102012,
+   "sha256": "de260e72a370c02289141f3c118201b8643f3e5a6f7bf84e3a004658d01d927f"
+  },
+  "38_full.wav": {
+   "control_name": "16_full.wav",
+   "half": "plain",
+   "kind": "full",
+   "presets_orp_sha256": "b4facdbef5250f48746adf6d9b6c7f68a1a5850638931d3b4e761a405815e180",
+   "seed": 4101016,
+   "sha256": "9c1e98d7e1a8573065a0954ddb59eed8b224b480ede382c29679352f0cf402c2"
+  }
+ },
+ "noclip_rule": "full files only: vel' = max(1, vel*k//1000), k the largest integer with no clipped sample",
+ "plain_rule": "all 5 solos and all 10 duets of the control; of its 25 full files, the first 7 by index (15_full..21_full). Fixed by index, without reading any trial's result on them.",
+ "separated_offsets_16th_of_tick": {
+  "bass": 8,
+  "hat": 2,
+  "kick": 10,
+  "lead": 0,
+  "pad": [
+   3,
+   7,
+   11
+  ],
+  "snare": 18
+ }
+}

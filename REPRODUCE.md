@@ -1,6 +1,6 @@
 # Reproducing the study
 
-Run all commands from the repository root.
+These steps rebuild the tasks of kolmo-audio-small from seeds, run a trial, and recompute the numbers and figures of the blog post on where coding agents fail long tasks. Run all commands from the repository root.
 
 The scripts use Python 3.12 with numpy 2.2.6, `uv`, Docker Engine 28 or later, `taskset`, `jq`, Harbor 0.15.0 and mini-swe-agent 2.4.6 with litellm 1.104.6. Some readouts also need `soundfile` and `matplotlib`.
 

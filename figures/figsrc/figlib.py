@@ -28,6 +28,11 @@ text{{font-family:{FONT};fill:{INK}}}
 .small{{font-size:12px;fill:{MUTED}}}
 .big{{font-size:18px;font-weight:700}}
 .teal{{fill:{TEAL}}} .amber{{fill:{AMBER}}} .muted{{fill:{MUTED}}}
+.ghead{{font-size:16px;font-weight:600}}
+.glabel{{font-size:17px;font-weight:600}}
+.gsub{{font-size:15px;fill:{MUTED}}}
+.gnote{{font-size:14px;fill:{MUTED}}}
+.gmark{{font-size:14px;font-weight:700;fill:{TEAL}}}
 """
 
 class Svg:
@@ -72,3 +77,61 @@ class Svg:
         except Exception as e:
             print("png render failed:", e)
         print("wrote", path)
+
+
+# ---- Shared outcome grid (Figures 3 and 4) --------------------------------------------------------------------
+# One square per file and trial: filled teal = exact, hollow = not exact (Svg.square). Every grid figure uses these
+# constants and helpers, so the same square, gaps and label sizes appear in each grid. Labels sit ABOVE a block of
+# rows (stacked), never in a left column, so the squares can use the width and the figure reads at 375 px.
+GRID_SQ = 20          # side of one square
+GRID_PITCH = 26       # column pitch (square plus a 6 px gap)
+GRID_ROW = 25         # row pitch (square plus a 5 px gap)
+GRID_GROUP_GAP = 18   # extra horizontal gap between two groups of columns (e.g. plain | separated)
+GRID_BLOCK_GAP = 22   # vertical gap after a block of rows
+GRID_LEFT = 24        # x of the first column and of every stacked label
+
+
+def grid_cols(groups, x0=GRID_LEFT, pitch=GRID_PITCH, gap=GRID_GROUP_GAP):
+    """x of every column. groups: column counts per group, e.g. [7, 7]. Returns (xs, spans), where
+    spans[i] = (x_first, x_last_right_edge) of group i."""
+    xs, spans, x = [], [], x0
+    for n in groups:
+        first = x
+        for _ in range(n):
+            xs.append(x); x += pitch
+        spans.append((first, x - pitch + GRID_SQ))
+        x += gap
+    assert spans[-1][1] <= 712, f"grid too wide: right edge {spans[-1][1]}"
+    return xs, spans
+
+
+def grid_group_head(s, span, y, text):
+    """Group heading centred over its columns, with a hairline under it (baseline at y, line at y + 10)."""
+    x0, x1 = span
+    s.text((x0 + x1) / 2, y, text, "ghead", anchor="middle")
+    s.line(x0, y + 10, x1, y + 10, color=RULE, width=2)
+    return y + 10
+
+
+def grid_block_label(s, y, name, sub=None, x=GRID_LEFT):
+    """Stacked label above a block of rows: name (bold), then an optional grey line. Returns the y of the
+    first row of squares below the label."""
+    s.text(x, y + 17, name, "glabel")
+    if sub:
+        s.text(x, y + 38, sub, "gsub")
+        return y + 48
+    return y + 27
+
+
+def grid_row(s, xs, y, filled, size=GRID_SQ):
+    """One row of squares at the column positions xs. filled: one bool per column."""
+    filled = list(filled)
+    assert len(filled) == len(xs)
+    for x, f in zip(xs, filled):
+        s.square(x, y, size, filled=f)
+    return y + GRID_ROW
+
+
+def grid_mark(s, x, y, text, cls="gmark"):
+    """Short text beside a row (e.g. "passes"), vertically centred on the square at row top y."""
+    return s.text(x, y + GRID_SQ / 2 + 5, text, cls)

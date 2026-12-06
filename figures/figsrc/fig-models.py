@@ -125,10 +125,10 @@ glm = rows[1]
 assert all(rw[3]["plain/full"][0] == 0 for rw in rows[1:]) and sum(1 for rw in rows[1:] if rw[3]["separated/full"][0]) == 1
 assert others_pass == 0 and dots_exact == 0 and dots["n_valid"] == 3
 assert all(rw[4] == 3 and rw[5] == 3 for rw in rows[1:]) and n_un == 6 and n_pre == 3
-cap = (f"Exact files from recovered parameters for six other models, unaided (upper track) and with each file's presets handed over "
-       f"(lower track), with Claude Sonnet 5.5 for reference. "
+cap = (f"Exact files from recovered parameters for six other models in the unaided arm (upper track) and the presets arm "
+       f"(lower track), with Claude Sonnet 5.5 as the reference row. "
        f"The teal fill is the share of files exact, and the count is printed wherever it is above zero. "
-       f"Every row has {rows[1][4]} valid trials per arm except the unaided Sonnet 5.5 arm, which has {n_un}; "
+       f"Every row has {rows[1][4]} valid trials per arm except the unaided Claude Sonnet 5.5 arm, which has {n_un}; "
        f"trials lost to provider or infrastructure errors are not counted. "
        f"No trial in the six other rows passed. "
        f"A seventh model, Dots-3 Note Preview, made no file exact in {dots['n_valid']} unaided trials and has no valid presets trial.")

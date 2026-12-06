@@ -1,5 +1,6 @@
-"""fig-ladder: every Sonnet 5.5 trial of the six arms; one row per trial, one column per full mix (7 separated,
-7 plain); filled = that trial made that full mix exact. Arms ordered by how much is handed to the agent, as the post
+"""fig-ladder: every Sonnet 5.5 trial of the six arms; one row per trial, one column per full mix (7 plain, 7 separated;
+shared grid style of figlib); filled = that trial made that full mix exact. Each arm is labelled above its rows with
+what it adds to the unaided task and the explanation it tests. Arms ordered by how much is handed to the agent, as the post
 introduces them. "passes" marks a trial with reward 1 (all 39 files exact and the archive under T).
 
 Sources (read only, REPO/blog-jobs/analysis/):
@@ -40,52 +41,43 @@ for t in C12:
     assert set(x.split("_")[0] for x in (t["exact_fulls"] if isinstance(t["exact_fulls"], list)
                else t["exact_fulls"]["intro"] + t["exact_fulls"]["outro"])) == i11[t["trial"]], t["trial"]
 
-arms = [("unaided arm", "audio, synthesiser and instruction only", by["unaided"]),
-        ("hint arm", "adds one paragraph on how to search", by["hint"]),
-        ("value-list arm", "adds the values each preset field can take", by["value_lists"]),
-        ("clean notes, not told", "adds one note per preset, played alone", by["clean_notes"]),
-        ("clean notes, told", "adds one sentence naming the clean notes", told),
-        ("presets arm", "adds each file's presets; notes stay hidden", by["presets"])]
+arms = [("unaided arm", "audio, synthesiser and instruction only; the baseline", by["unaided"]),
+        ("hint arm", "adds one paragraph on how to search; tests the search method", by["hint"]),
+        ("value-list arm", "adds the values each preset field can take; tests the values the search tries", by["value_lists"]),
+        ("clean notes, not told", "adds one note per preset, played alone; tests unprompted use of the notes", by["clean_notes"]),
+        ("clean notes, told", "adds one sentence naming the clean notes; tests use of the notes once named", told),
+        ("presets arm", "adds each file's presets, notes hidden; tests preset recovery as the failing step", by["presets"])]
 cols = PLAIN_FULL + SEPARATED_FULL
-X0, P, SZ, RP, GG, BG_ = 268, 23, 17, 21, 22, 15    # grid left, column pitch, square, row pitch, half gap, arm gap
-top = 58
-def cx(i): return X0 + i * P + (GG if i >= 7 else 0)
-gx1 = cx(13) + SZ
+# Shared grid style (figlib, "Shared outcome grid"): labels stacked above each arm's rows, squares across the width.
+xs, spans = grid_cols([7, 7])
+gx1 = spans[-1][1]
 s = Svg(720, 10)
-for name, a, b in (("plain full mixes", 0, 6), ("separated full mixes", 7, 13)):
-    s.text((cx(a) + cx(b) + SZ) / 2, top - 24, name, "label", anchor="middle")
-    s.line(cx(a), top - 14, cx(b) + SZ, top - 14, color=RULE, width=2)
-s.text(X0 - 16, top - 24, "one row per trial", "note", anchor="end")
-y = top
+top = 28
+for name, span in (("plain full mixes", spans[0]), ("separated full mixes", spans[1])):
+    grid_group_head(s, span, top, name)
+y = top + 26
 first_pass = True
 counts = []
 for name, sub, trials in arms:
     trials = sorted(trials, key=lambda t: len(t[1]))
-    y0 = y
+    y = grid_block_label(s, y, name, sub)
     for tid, ex in trials:
         assert ex <= set(cols)
         passes = reward[tid] == 1
         assert passes == (len(ex) == 14), tid
-        for i, c in enumerate(cols):
-            s.square(cx(i), y, SZ, filled=c in ex)
         if passes:
-            s.text(gx1 + 9, y + 13, "passes", "small", extra=f'style="fill:{TEAL};font-weight:700"')
-            if first_pass:
-                s.text(gx1 + 9, y + 28, "all 39 files exact", "small")
-                first_pass = False
-        y += RP
-    mid = (y0 + y - (RP - SZ)) / 2
-    s.text(X0 - 16, mid - 1, name, "label", anchor="end")
-    s.text(X0 - 16, mid + 15, sub, "small", anchor="end")
+            grid_mark(s, gx1 + 12, y, "passes" + (": all 39 files exact" if first_pass else ""))
+            first_pass = False
+        y = grid_row(s, xs, y, [c in ex for c in cols])
     nsep = sum(len(e & set(SEPARATED_FULL)) for _, e in trials)
     counts.append(dict(arm=name, trials=len(trials), per_trial=[len(e) for _, e in trials],
                        exact=sum(len(e) for _, e in trials), total=14 * len(trials), separated=nsep,
                        passes=sum(reward[t] for t, _ in trials),
                        files=sorted(set().union(*[e for _, e in trials]))))
     print(counts[-1])
-    y += BG_
-s.text((X0 + gx1) / 2, y + 8, "one column per full mix", "note", anchor="middle")
-s.h = int(y + 18)
+    y += GRID_BLOCK_GAP
+s.text(GRID_LEFT, y + 6, "one row per trial, one column per full mix; filled = the trial made that full mix exact", "gnote")
+s.h = int(y + 20)
 s.save(OUT + "figures/fig-ladder.svg")
 
 # ---- caption (every number computed above) ---------------------------------------------------------------------------------------

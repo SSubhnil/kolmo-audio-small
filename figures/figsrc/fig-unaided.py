@@ -1,6 +1,7 @@
-"""fig-unaided: the 6 unaided trials, one row per trial. For each kind of file (solos, plain and separated duets, plain
-and separated full mixes) a row holds one square per file of that kind; filled squares are files the trial made exact
-from recovered parameters. Squares are counts, filled first: position inside a group says nothing about which file.
+"""fig-unaided: the 6 unaided trials, one row per trial. For solos and for plain and separated duets a row holds one
+square per file of that kind; filled squares are files the trial made exact from recovered parameters. Squares are
+counts, filled from the left: position inside a group says nothing about which file. Full mixes (none exact) are
+checked and printed but not drawn; Figure 4 shows them. Drawn with the shared grid helpers of figlib.py.
 
 Sources (REPO/blog-jobs/analysis/c-2026-11-29/):
   duet-tests.json primary.per_trial  duets exact from recovered parameters (one stored-audio duet excluded);
@@ -56,25 +57,22 @@ print("one-sided p: stratified (duets inside each trial, independent) %.2g; file
 print("stored-audio duets excluded:", {t: (r - pt[t]["separated"] - pt[t]["plain"]) for t, r in raw.items() if r != pt[t]["separated"] + pt[t]["plain"]})
 print("trials passing:", sum(1 for t in pt if stop[t]["files_exact_verifier"] == len(rep["per_file"])), "of", NT)
 
-P, SZ, BIG, SMALL, left, top, RP = 15, 12, 38, 14, 20, 74, 22
+# Drawing: shared outcome grid of figlib (B-gridstyle.md). Solos and duets only; the full mixes (0 of 84) are shown in
+# Figure 4's unaided rows and are only printed above as a check.
+draw = groups[:3]
+heads = ["solos", "duets, plain", "duets, separated"]
+xs, spans = grid_cols([g[2] for g in draw])
 s = Svg(720, 10)
-HB = f'style="fill:{INK};font-size:13px;font-weight:600"'
-x = left
-heads = []
-for gi, (head, sub, nn, c) in enumerate(groups):
-    w = nn * P - (P - SZ)
-    if head: heads.append((x, head))
-    if sub: s.text(x, top - 28, sub, "small", extra=HB)
-    s.text(x, top - 12, f"{sum(c.values())} of {nn * NT} exact", "note")
-    for r, t in enumerate(order):
-        for k in range(nn):
-            s.square(x + k * P, top + r * RP, SZ, filled=k < c[t])
-    nxt = groups[gi + 1][0] if gi + 1 < len(groups) else None
-    x += w + (BIG if nxt else SMALL)
-assert x - BIG <= 712, x
-for hx, head in heads:
-    s.text(hx, top - 48, head, "label")
-yb = top + NT * RP
-s.text(left, yb + 14, "each row is one trial; a filled square is a file made exact from recovered parameters", "note")
-s.h = int(yb + 26)
+y = 20
+for (head, sub, nn, c), span, h in zip(draw, spans, heads):
+    grid_group_head(s, span, y, h)
+    s.text(span[0], y + 30, f"{sum(c.values())} of {nn * NT} exact", "gnote")
+y = y + 44                                   # no block label: the caption says "Each row is one trial"
+for t in order:
+    filled = []
+    for (head, sub, nn, c) in draw:
+        filled += [k < c[t] for k in range(nn)]
+    y = grid_row(s, xs, y, filled)
+s.text(GRID_LEFT, y + 14, "one row per trial; filled: a file made exact from recovered parameters, counted from the left", "gnote")
+s.h = int(y + 26)
 s.save(OUT + "figures/fig-unaided.svg")

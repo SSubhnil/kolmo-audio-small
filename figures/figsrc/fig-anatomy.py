@@ -12,6 +12,8 @@ Sources (read only):
 - WORK/traj-compact.json (extracted from each trial's agent/trajectory.json: step timestamps t,
   `sleep N` in the command, `files exact: N/39` in the output as check)
 - WORK/check-runs.json (steps whose command runs check.py)
+- REPO/blog-jobs/analysis/c-2026-11-29/trial-level.json item11 and told-2026-11-29.json (full mixes exact per trial,
+  used only for the row order, which follows Figure 4)
 - REPO/blog-jobs/analysis/c-2026-11-29/stopping.json (cross-check of steps from the last check to
   submission for the 17 failing trials it covers)
 - "submitted the starting archive unmodified" (caption, trial R77fKNy, the one trial with no check.py run): not
@@ -34,6 +36,16 @@ STOP = {t["trial"]: t for t in json.load(open(REPO + "blog-jobs/analysis/c-2026-
 arms = [("unaided arm", "L7hvG6X dpGjgjK KVG9zyE 664jhpd bwrhZc6 6uqXtFL"), ("hint arm", "BXUdcTE CjYJD7q VQFmk7F"),
         ("value-list arm", "jWzTNxi aMTYPm4 NVpsceF"), ("clean notes, not told", "geGpbng dv2uwMw K83BG4i tsD7rP3"),
         ("clean notes, told", "gugMK58 tgibTdH R77fKNy Y3faNWb"), ("presets arm", "5vsDkdQ JSrCvTe sdTGmKM")]
+# Row order inside each arm: the order of Figure 4 (fig-ladder.py), i.e. ascending by full mixes made exact,
+# ties kept in the order of the source lists, so a reader can follow one trial from Figure 4 to this figure.
+_I11 = json.load(open(REPO + "blog-jobs/analysis/c-2026-11-29/trial-level.json"))["item11"]
+_TOLD = json.load(open(REPO + "blog-jobs/analysis/told-2026-11-29.json"))["trials"]
+_seq = [(r["arm"], r["trial"], len(r["exact_fulls"])) for r in _I11]
+_seq += [("told", t["trial"], len(t["exact_fulls"]["intro"]) + len(t["exact_fulls"]["outro"])) for t in _TOLD]
+ROW_ORDER = {}
+for _arm in dict.fromkeys(a for a, _, _ in _seq):
+    for k, (_, tid, _) in enumerate(sorted([x for x in _seq if x[0] == _arm], key=lambda x: x[2])):
+        ROW_ORDER[tid] = k
 BUD = 175.0
 SHOW_SLEEP = False                              # the post's figure shows time used, checks and budget left only
 MERGE = 2.0                                     # minutes; see the drawing rule above
@@ -77,7 +89,7 @@ for name, ids in arms:
         steps_after_last_check = (len(st) - 1 - check_idx[-1]) if check_idx else None
         rows.append(dict(id=i, used=used, wait=wait, sleeps=sleeps, checks=checks, last=last,
                          after=steps_after_last_check, nsteps=len(st)))
-    rows.sort(key=lambda r: -r["used"])
+    rows.sort(key=lambda r: ROW_ORDER[r["id"]])            # the row order of Figure 4 (fig-ladder.py)
     y0 = y
     for r in rows:
         groups = merged(r["sleeps"])

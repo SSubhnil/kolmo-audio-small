@@ -100,10 +100,9 @@ lead, bass, kick = facts["lead"], facts["bass"], facts["kick"]
 assert lead["start"] == bass["start"] and lead["final"] == bass["final"] == 1
 assert kick["final"] == kick["final_in_file"] == 2 and kick["kept_to"] == "end of file"
 assert lead["other_onsets_before_1"] > 0 and bass["other_onsets_before_1"] > 0
-cap = (f"The reference solver on the first {W / SR:.2f} seconds of the full mix of Figure 1. "
-       f"Each lane is one preset, and each teal line is one remaining candidate. "
-       f"Grey bars are the notes of that part. "
-       f"The lead and the bass start with {lead['start']} candidates each and reach 1 only after a note of that part has ended and its release has been heard. By then notes of other parts have started. "
+cap = (f"The reference solver on the first {W / SR:.2f} seconds of the separated full mix of Figure 1. "
+       f"Each lane is one preset, and grey bars are the notes of that part. "
+       f"The lead and the bass narrow to one candidate only after a note of that part has ended and its release has been heard. By then notes of other parts have started. "
        f"The kick keeps {kick['final']} candidates to the end of the file.")
 open(OUT + "figures/fig-candidates.caption.md", "w").write(cap + "\n")
 print(cap)

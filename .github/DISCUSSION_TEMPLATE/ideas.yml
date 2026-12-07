@@ -1,0 +1,18 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a new arm, a model or harness to test, an analysis, or another direction for the work.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What you propose and which question it would answer.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to test it
+      description: Optional. The task change, trials or analysis it would need.

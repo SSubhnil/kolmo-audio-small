@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/SSubhnil/kolmo-audio-small/discussions
+    about: Questions and ideas about the study go to GitHub Discussions.
   - name: Read the blog post
     url: https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/
     about: The study's motivation, results and limits. Many questions are answered in its appendix, Method notes.

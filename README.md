@@ -151,7 +151,7 @@ The results come from one model, Claude Sonnet 5.5, in one harness with one budg
 
 ## Discussion
 
-Questions, corrections and ideas can be posted as GitHub issues. The issues are public; posting one needs a GitHub account. [Open an issue](https://github.com/SSubhnil/kolmo-audio-small/issues/new/choose): one form takes comments on the study and its post, and the other takes problems in the task, code or data.
+Questions and ideas go to [GitHub Discussions](https://github.com/SSubhnil/kolmo-audio-small/discussions). Corrections to the post and problems in the task, code or data go to [issues](https://github.com/SSubhnil/kolmo-audio-small/issues/new/choose), where each has its own form. Both are public; posting needs a GitHub account.
 
 ## Credit
 

@@ -1,0 +1,19 @@
+name: Correction to the post or README
+description: A statement, number or figure that you think is wrong.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Section or figure
+      description: Where the statement is.
+      placeholder: "e.g. Figure 4, or the section on the reference solver"
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: What the post states, what you think is right, and your evidence.
+    validations:
+      required: true

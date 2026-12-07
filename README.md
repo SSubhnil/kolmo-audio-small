@@ -6,16 +6,21 @@
 
 Coding agents now work alone for hours. Reports on their failures describe three recurring weaknesses: agents commit to an approach early (*early commitment*), leave evidence unused (*unused evidence*), and stop while work remains and budget is left (*stopping with budget left*). A solve rate does not show where in the process an agent fails. Finding why an agent failed needs the same task repeated several times with one thing changed, and such comparisons are rarely run on a task of 20 hours.
 
-kolmo-audio-small rebuilds one such failure, from FrontierSWE's 20-hour task Kolmogorov Audio Compression [1], as a task of under three hours in which only the recovery of parameters can fail. The agent receives a synthesiser's source code and the audio files it rendered. It must recover each file's parameters so that its own program writes every file again byte for byte, and a file reproduced in this way is *exact*. A few of these parameters, the *presets*, are shared by every note of one part, and the many notes are local. One run of the agent is a *trial*, and a trial *passes* when every file is exact and the agent's output fits under a size limit. Each explanation of the failure becomes one *arm*, a set of trials on one version of the task.
+kolmo-audio-small rebuilds one such failure, from FrontierSWE's 20-hour task Kolmogorov Audio Compression [1], as a task of under three hours in which only the recovery of parameters can fail. The agent receives a synthesiser's source code and the audio files it rendered. It must recover each file's parameters so that its own program writes every file again byte for byte, and a file reproduced in this way is *exact*. A *part* is one instrument line. The few *presets* of a file are the settings that every note of one part shares, and the many *notes* are the file's local parameters. One run of the agent is a *trial*, and a trial *passes* when every file is exact and the agent's output fits under a size limit. Each explanation of the failure becomes one *arm*, a set of trials on one version of the task.
 
-What the trials show (the post gives the argument):
+The findings below come from the trials and from a reference solver. The blog post gives the evidence for each.
 
-1. Unaided, the agent reproduced nearly every file in which each note sounds alone and no *full mix*, a file in which many parts play together.
-2. Giving each file's few presets helped far more than a paragraph of advice on how to search.
-3. Where early audio fits two presets, the agents' code committed to one, revised it later and rarely kept alternatives, even when advised to.
-4. A search written outside any trial, with knowledge the agents lacked, kept every candidate preset and reproduced every full mix in which no two notes start together, and no other.
-5. Notes that play each preset alone went mostly unused until the instruction named them, which brought one pass while the number of trials with at least one exact full mix stayed the same.
-6. Agents ran the task's check late, and failing agents stopped with time and steps left, which may be consistent with an all-or-nothing reward.
+1. **The unaided agents failed where many parameters overlap in the output.** They made nearly every *solo*, one part with silence between its notes, exact. They made no *full mix* exact, a file in which drums play with a lead, a bass and sometimes a sustained chord part (Figure 3).
+
+2. **Given each file's presets, the agents made most full mixes exact.** The hint arm adds a paragraph of advice on how to search, and no hint-arm trial made a full mix exact (Figure 4). The presets arm changes two things at once: the agent knows the preset values and what each part sounds like. Its result therefore tests the two together.
+
+3. **The agents' code committed to one preset at a time.** In some files, two presets with the same decay slope render the same early samples (Figure 5). The agents' code chose one preset at a note's onset and, in most trials, revised it later when new audio disagreed. It rarely kept several *candidates*, presets that still render the audio heard so far exactly (Table 1 of the post). The hint arm's advice says to keep every candidate that still matches. No hint-arm agent's final code kept candidates from one note to the next.
+
+4. **The reference solver made every separated full mix exact and no plain one.** In a *separated* full mix no two notes start on the same sample, and in a *plain* full mix some do. The solver keeps every candidate preset until the audio rules it out. A separate Claude session wrote it outside any trial. That session knew the two obstacles, the same-slope presets of finding 3 and notes that start on the same sample, and it knew which full mixes are separated. The solver shows that keeping candidates suffices on the separated full mixes. Whether keeping candidates is the necessary part is not shown.
+
+5. **Most not-told agents left the clean notes unused, and naming them brought one pass.** Two arms add *clean notes*, one note for each preset played alone, to every duet and full mix. In the not-told arm the instruction leaves the clean notes unmentioned, and most agents wrote no code that used them as evidence for presets. In the told arm one sentence names them, and every agent fitted them. The number of trials with at least one exact full mix stayed the same (Table 5 of the post). The told trials ran two days after the not-told trials, and the clean-note files come in two builds, so the two arms differ in more than the one sentence.
+
+6. **The failing agents stopped with budget left.** Each trial has a budget of 175 minutes and 300 steps. The agents typically ran `check.py` for the first time near the end of their time, and the failing agents stopped with time and steps still left (Figure 7 of the post). Under the all-or-nothing reward, only a passing trial earns a reward of 1. Stopping with time and steps left may be consistent with this reward. No arm varied the reward or the harness, so the model, the reward and the harness all remain possible causes.
 
 This repository holds the task, its version for every arm, the reference solver and the analysis scripts of the blog post [*A long-horizon failure of coding agents, made small enough to study*](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/). The audio, the answer keys and the trial records are in the [dataset on Hugging Face](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small).
 
@@ -61,7 +66,7 @@ In FrontierSWE's task the generator of the audio is hidden. Here the agent recei
 > "My greedy decoder had no way to keep several candidates alive and choose later."
 > <br><sub>Closing message of an agent in the hint arm.</sub>
 
-The search in takeaway 4 is the reference solver, in `tools/blog/base_ref/`. A separate Claude session wrote it outside any trial's budget, in about three hours, knowing the two obstacles to reading a preset from the audio. It received the audio, the synthesiser source, the value lists and which full mixes are separated, and it made no plain full mix exact. Its fixes came from failures on the same files, so it shows only that such a search suffices on these files.
+The reference solver of finding 4 is in `tools/blog/base_ref/`. It was written in about three hours and received the audio, the synthesiser source and the value lists. Its fixes came from failures on the same files, so it shows only that such a search suffices on these files.
 
 <details>
 <summary><b>Unaided, six other models failed on simpler files</b></summary>

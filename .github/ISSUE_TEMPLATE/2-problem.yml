@@ -1,0 +1,30 @@
+name: Problem in the task, code or data
+description: Something in this repository or the dataset does not run, does not match its description or gives a different result.
+labels: [bug]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: File, task or trial
+      description: The path in this repository, the task directory, or the trial folder in the dataset.
+      placeholder: "e.g. blog/kolmo-audio-ctl2-v2-presets, or trials/<job>/<task>__<id>"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you ran
+      description: The commands, with any changes to the configuration.
+      render: shell
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+      description: Paste the error, or the result you got beside the result the post or the analysis files report.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and the Harbor and mini-swe-agent versions if you ran a trial.

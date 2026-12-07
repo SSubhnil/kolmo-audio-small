@@ -149,6 +149,10 @@ The synthesiser, the seeds and every file's true parameters are public. Use the 
 
 The results come from one model, Claude Sonnet 5.5, in one harness with one budget, on one example task, with three to six trials per arm. Arms are therefore compared by counts only, with no test between arms. Whether the agent fails the 20-hour task for the same reasons was not tested, and no larger Claude model ran on the current version of the task.
 
+## Discussion
+
+Questions, corrections and ideas can be posted as GitHub issues. The issues are public; posting one needs a GitHub account. [Open an issue](https://github.com/SSubhnil/kolmo-audio-small/issues/new/choose): one form takes comments on the study and its post, and the other takes problems in the task, code or data.
+
 ## Credit
 
 The task idea comes from FrontierSWE's Kolmogorov Audio Compression task [1]. kolmo-audio-small, with its synthesiser, note grammars, builders and grader, is the contribution of this repository. No FrontierSWE code, data or text is included; the file names `check.py` and `decompress.py` follow that task. The task's name follows the KoLMogorov Test [2], in which a code model writes a program that prints a given sequence exactly. The harness is mini-swe-agent [3], and the task format and trial runner are Harbor [4]. The reference solver and the analysis scripts were also written for this study.

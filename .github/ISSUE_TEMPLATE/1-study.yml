@@ -1,0 +1,17 @@
+name: Question, correction or idea about the study
+description: Discuss the blog post, its results, its limits or a direction to take the work.
+labels: [question]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Section or figure
+      description: Where in the post or README your comment applies, if somewhere specific.
+      placeholder: "e.g. Figure 4, or the section on the reference solver"
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment
+      description: Your question, correction or idea. For a correction, say what the post states and what you think is right, with your evidence.
+    validations:
+      required: true

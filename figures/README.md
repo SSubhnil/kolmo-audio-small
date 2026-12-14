@@ -6,8 +6,8 @@ The blog post "A long-horizon failure of coding agents, made small enough to stu
 |---|---|---|---|
 | 1 | One full mix as the agent's task: hidden presets and notes, the synthesiser, the audio | `figsrc/fig-task.py` | `fig-task.svg` |
 | 2 | Plain and separated onsets in two duets | `figsrc/fig-onsets.py` | `fig-onsets.svg` |
-| 3 | Solos and duets made exact in each unaided trial | `figsrc/fig-unaided.py` | `fig-unaided.svg` |
-| 4 | Full mixes made exact in every trial of the six arms, with what each arm adds and tests | `figsrc/fig-ladder.py` | `fig-ladder.svg` |
+| 3 | Solos and duets exact in each unaided trial | `figsrc/fig-unaided.py` | `fig-unaided.svg` |
+| 4 | Exact full mixes in every trial of the six arms, with what each arm adds and tests | `figsrc/fig-ladder.py` | `fig-ladder.svg` |
 | 5 | Two presets with the same decay slope | `figsrc/fig-envelopes.py` | `fig-envelopes.svg` |
 | 6 | The reference solver's candidate presets narrowing as audio is heard | `figsrc/fig-candidates.py` | `fig-candidates.svg` |
 | 7 | How each trial spent its time budget, and when it ran `check.py` | `figsrc/fig-anatomy.py` | `fig-anatomy.svg` |

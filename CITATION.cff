@@ -2,13 +2,14 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the blog post given as the preferred citation. To cite the code itself, use the metadata of this file."
 type: software
 title: "kolmo-audio-small: a small audio reverse-engineering task for studying coding-agent failures"
-abstract: "Tasks, builders, reference solver, harness configurations and analysis scripts of a study of coding agents on a small audio reverse-engineering task. The agent receives audio files and the source of the synthesiser that rendered them, and must recover every file's parameters so that its program regenerates each file byte for byte."
+abstract: "Tasks, builders, reference solver, harness configurations and analysis scripts of a study of coding agents on a small audio reverse-engineering task. The scripts that produced the progress, charge and behaviour-code files of the dataset, and the code of the repeated solver runs, are not released. The agent receives audio files and the source of the synthesiser that rendered them, and must recover every file's settings so that its program regenerates each file byte for byte."
 authors:
   - family-names: Subhnil
     given-names: Shubham
 repository-code: "https://github.com/SSubhnil/kolmo-audio-small"
 url: "https://github.com/SSubhnil/kolmo-audio-small"
 license: MIT
+date-released: "2026-12-23"
 keywords:
   - coding agents
   - long-horizon tasks
@@ -20,10 +21,10 @@ preferred-citation:
   authors:
     - family-names: Subhnil
       given-names: Shubham
-  title: "A long-horizon failure of coding agents, made small enough to study"
+  title: "Reverse engineering with coding agents"
   year: 2026
   month: 12
-  notes: "Blog post"
+  notes: "Blog post. First published 6 December 2026 as 'A long-horizon failure of coding agents, made small enough to study'; updated 23 December 2026."
   url: "https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/"
 references:
   - type: data

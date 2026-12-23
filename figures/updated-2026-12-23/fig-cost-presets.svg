@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 176" width="640" height="176" role="img"><style>
+text{font-family:'Schibsted Grotesk','Inter','Helvetica Neue',Arial,sans-serif;fill:#1c2430}
+.label{font-size:15px;font-weight:600}
+.note{font-size:13px;fill:#7a8594}
+.small{font-size:12px;fill:#7a8594}
+.big{font-size:18px;font-weight:700}
+.teal{fill:#0f8a80} .amber{fill:#d9822b} .muted{fill:#7a8594}
+.ghead{font-size:16px;font-weight:600}
+.glabel{font-size:17px;font-weight:600}
+.gsub{font-size:15px;fill:#7a8594}
+.gnote{font-size:14px;fill:#7a8594}
+.gmark{font-size:14px;font-weight:700;fill:#0f8a80}
+</style><rect width="640" height="176" fill="#ffffff"/><text x="8.0" y="21.0" class="ghead" text-anchor="start" >Solos</text><text x="212.0" y="21.0" class="gnote" text-anchor="end" style="fill:#1c2430">unaided</text><rect x="222.0" y="9.0" width="37.9" height="16.0" rx="1" fill="#1c2430" stroke="none" stroke-width="1"/><text x="266.9" y="22.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.091</text><text x="212.0" y="43.0" class="gnote" text-anchor="end" style="fill:#1c2430">with presets</text><rect x="222.0" y="31.0" width="13.3" height="16.0" rx="1" fill="#0f8a80" stroke="none" stroke-width="1"/><text x="242.3" y="44.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.032</text><text x="8.0" y="79.0" class="ghead" text-anchor="start" >Duets</text><text x="212.0" y="79.0" class="gnote" text-anchor="end" style="fill:#1c2430">unaided</text><rect x="222.0" y="67.0" width="32.6" height="16.0" rx="1" fill="#1c2430" stroke="none" stroke-width="1"/><text x="261.6" y="80.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.078</text><text x="212.0" y="101.0" class="gnote" text-anchor="end" style="fill:#1c2430">with presets</text><rect x="222.0" y="89.0" width="6.6" height="16.0" rx="1" fill="#0f8a80" stroke="none" stroke-width="1"/><text x="235.6" y="102.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.016</text><text x="8.0" y="137.0" class="ghead" text-anchor="start" >Full mixes</text><text x="212.0" y="137.0" class="gnote" text-anchor="end" style="fill:#1c2430">unaided</text><rect x="222.0" y="125.0" width="330.0" height="16.0" rx="1" fill="#1c2430" stroke="none" stroke-width="1"/><text x="559.0" y="138.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.79</text><text x="212.0" y="159.0" class="gnote" text-anchor="end" style="fill:#1c2430">with presets</text><rect x="222.0" y="147.0" width="19.6" height="16.0" rx="1" fill="#0f8a80" stroke="none" stroke-width="1"/><text x="248.6" y="160.0" class="gsub" text-anchor="start" style="fill:#1c2430">$0.047</text></svg>

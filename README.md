@@ -2,112 +2,95 @@
 
 [![Blog post](https://img.shields.io/badge/Blog%20post-ssubhnil.github.io-16796e)](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) [![Code on GitHub](https://img.shields.io/badge/GitHub-kolmo--audio--small-181717?logo=github)](https://github.com/SSubhnil/kolmo-audio-small) [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-dataset-FFD21E)](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](https://opensource.org/license/mit) [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightblue)](https://creativecommons.org/licenses/by/4.0/)
 
-*A long-horizon failure of coding agents, made small enough to study*
+*[Reverse engineering with coding agents](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/)*
 
-Coding agents now work alone for hours. Reports on their failures describe three recurring weaknesses. Agents commit to an approach early (*early commitment*), leave evidence unused (*unused evidence*), and stop while work remains and budget is left (*stopping with budget left*). A solve rate does not show where in the process an agent fails. To find why an agent failed, a study must repeat the same task several times with one condition changed, and such comparisons are rarely run on a task of 20 hours.
+<sub>Blog post, first published 6 December 2026 as "A long-horizon failure of coding agents, made small enough to study"; updated 23 December 2026.</sub>
 
-kolmo-audio-small rebuilds one failure as a task of under three hours, to study where in the process the agent fails. The failure was observed on FrontierSWE's 20-hour task Kolmogorov Audio Compression [1]. The study examines this failure for the three weaknesses, and offers none of them as the explanation of the failure. The agent receives a synthesiser's source code and the audio files it rendered. It must recover each file's parameters so that its own program writes every file again byte for byte, and a file reproduced in this way is *exact*. The task gives the agent the synthesiser's source, which leaves only the recovery of parameters to fail. A file's parameters are many *notes* and a few *presets*. A note is one sound of one *part*, an instrument line. A preset contains the settings that every note of one part shares. The presets are therefore the *shared parameters*, and the notes are the *local parameters*. One run of the agent is a *trial*, and a trial *passes* when every file is exact and the agent's output is under a size limit. An *arm* is a set of trials on one version of the task. The versions differ in the information they add to the task. When one kind of information changes an agent's result, that kind shows where the agent fails.
+When a coding agent fails a long task, the final score does not show which part of the task stopped it. This repository contains kolmo-audio-small, a task built to find that part: it lasts less than three hours, its result is checked byte for byte, and it can be run again with one condition changed. The task is a smaller version of FrontierSWE's 20-hour task Kolmogorov Audio Compression [1].
 
-This repository contains the task files for every arm, the analysis scripts of the blog post [*A long-horizon failure of coding agents, made small enough to study*](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) and the reference solver, a search that keeps every candidate preset. The audio, the answer keys and the trial records are in the [dataset on Hugging Face](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small).
+A *coding agent* is a language model together with a *harness*, the software that runs the model's commands. The agent receives the source code of a small music *synthesiser* and 39 audio files made with it. It must recover the *settings* of every file: the *notes* that are played and the *presets* that describe how each instrument sounds. A file is *reproduced* when the recovered settings produce an identical file. The files are *solos* with one instrument, *duets* with two and *full mixes* with five or six.
 
-The findings below come from the trials and from the reference solver. The blog post reports the evidence for each, and the figures below keep the post's figure numbers.
+The study compares eleven models in one harness, mini-swe-agent 2.4.6 [3]. A *condition* is a set of trials on one version of the task, and a *trial* is one attempt, with at most 175 minutes and 300 calls to the model. A trial *passes* when the program that the agent submits reproduces all 39 files within a size limit of 63,000 bytes. In the *unaided* condition, the agent receives no help. Claude Sonnet 5.6 and Claude Sonnet 5.5 had six unaided trials each, and every other model had three.
 
-1. **The unaided agents failed where many parameters overlap in the output.** They reproduced nearly every *solo*, one part with silence between its notes. They reproduced no *full mix*, a file in which drums play with a lead, a bass and sometimes a sustained chord part (Figure 3).
+The audio, the correct settings and the trial records are in the [dataset on Hugging Face](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small).
 
-2. **Agents given each file's presets reproduced most full mixes, and agents given advice on how to find them reproduced none.** The presets arm gives each file's presets, and the hint arm adds a paragraph of advice on how to search (Figure 4). The presets arm changes two conditions at once. The agent knows the preset values, and through them the sound of each part. The arm therefore tests the two together.
+## Results
 
-3. **The agents' code committed to one preset at a time.** In some files, two presets with the same decay slope render the same early samples (Figure 5). The agents' code chose one preset at the start of a note and, in most trials, revised it later when its render differed from new audio. It rarely kept several *candidates*, presets that still render the audio heard so far exactly (Table 1 of the post). The hint arm's advice says to keep every candidate that still matches. No hint-arm agent's final code kept candidates from one note to the next.
-
-4. **A search that kept every candidate preset reproduced every full mix in which notes start one at a time, and none in which several notes start together.** In a *separated* full mix no two notes start on the same sample, and in a *plain* full mix some do. Outside any trial, a separate Claude session with knowledge the agents lacked wrote this search, the *reference solver*. The session knew the two obstacles, the same-slope presets of finding 3 and notes that start on the same sample. It also knew which full mixes are separated. The solver keeps every candidate preset until the audio rules it out. The solver shows that keeping candidates suffices on the separated full mixes. It does not show whether candidate-keeping is the necessary part of the search.
-
-5. **Agents left evidence in the task mostly unused until it was named.** Two arms add *clean notes* to every file in which parts play together. The clean notes are one note for each preset, played alone. In the not-told arm the instruction does not mention the clean notes, and most agents wrote no code that used them as evidence for presets. In the told arm one sentence names them, and every agent fitted each clean note as a single note to recover its preset. The told agents reproduced more full mixes than the not-told agents, and one told trial passed, while the number of trials with at least one exact full mix stayed the same (Table 5 of the post). The told and not-told arms differ in more than the one sentence. The told trials ran two days after the not-told trials. The clean-note files exist in two builds that differ in where the clean notes are placed, and both told trials with an exact full mix ran on one build.
-
-6. **The failing agents stopped with budget left.** Each trial has a budget of 175 minutes and 300 steps. The agents typically ran the task's check, `check.py`, for the first time near the end of their time, and the failing agents stopped with time and steps still left (Figure 7 of the post). Under the all-or-nothing reward, only a passing trial earns a reward of 1. Once a pass appears unattainable, further partial progress earns nothing, so stopping at that point may be consistent with the reward. No arm varied the reward or the harness, so the model, the reward and the harness all remain candidate causes of the stopping.
-
-## Giving the agent the generator leaves only the recovery of parameters to fail
+**Claude Sonnet 5.6 was the only model that reproduced full mixes unaided.** It reproduced every solo and every duet, and half of its trials passed. Mistral 5 Flash and Claude Sonnet 5.5 reproduced most solos and duets and no full mix. DeepSeek V4.1 Flash, GLM-5.3-Flash, Muse Spark 1.3 and Qwen4 35B A3B reproduced only solos.
 
 <p align="center">
-  <img src="figures/fig-task.svg" width="760" alt="One full mix: five parts, each with an envelope preset and its notes, rendered by the synthesiser into the audio the agent receives.">
+  <img src="figures/updated-2026-12-23/fig-results.svg" width="640" alt="Share of solos, duets and full mixes that each model reproduced unaided. Only Claude Sonnet 5.6 has a bar for full mixes, at 71 percent.">
 </p>
 
-<sub><b>Figure 1. The task.</b> One full mix, from its hidden parameters through the synthesiser to the audio the agent receives. Each grey lane is one of the five parts rendered alone, and the shape at its left is the envelope of that part's preset. The window is the first 1.5 seconds and contains 16 of the file's 252 notes.</sub>
+<sub><b>Unaided results.</b> Share of the files at each level of difficulty that a model reproduced, averaged over its trials. Claude Sonnet 5.6 reproduced 60 of 84 full mixes. The four models in the last row, which reproduced no file, are Dots-3 Note Preview, Nemotron 3 Ultra, Nemotron 3.5 Lightning and North Mini Code.</sub>
 
-In FrontierSWE's task the generator of the audio is hidden. Here the agent receives the generator's source. Each trial has a budget of 175 minutes and 300 steps, where one step is one model call.
-
-1. **Receive.** The agent receives 39 short audio files and the synthesiser's source. A *solo* is one part with silence between notes, a *duet* is a lead and a bass, and a full mix adds drums and sometimes a sustained chord part. The duets and full mixes are built in two halves. In the *plain half*, two notes may start on the same sample. In the *separated half*, no two notes do.
-2. **Recover.** It determines each file's presets and notes.
-3. **Rebuild.** It writes an archive whose program writes every file again. Stored together, the audio of all the files exceeds the size limit T, which is 63,000 bytes for the base task. A trial therefore passes only when the agent recovers the parameters.
-4. **Check.** `check.py` reports at any time which files are exact. A trial that passes earns a reward of 1, and every other trial earns 0.
-
-## A coding agent recovers parameters it observes alone and fails where many overlap
+**With the presets given, every trial of Claude Sonnet 5.6 passed.** In the *with presets* condition, the agent receives every preset, so only the notes remain to be found. Claude Sonnet 5.5 reproduced most full mixes in this condition. No model besides the two Claude Sonnet models passed a trial with presets.
 
 <p align="center">
-  <img src="figures/fig-unaided.svg" width="680" alt="Grid of squares for the six unaided trials: solos almost all filled, plain duets partly, separated duets mostly.">
+  <img src="figures/updated-2026-12-23/fig-presets.svg" width="640" alt="Full mixes reproduced in each trial, unaided and with presets, by Claude Sonnet 5.6, Mistral 5 Flash and Claude Sonnet 5.5.">
 </p>
 
-<sub><b>Figure 3. The unaided arm.</b> Solos and duets exact from recovered parameters in each of the 6 unaided trials. Each row is one trial, and squares are counts filled from the left. Separated duets were exact more often than plain duets in 4 trials and equally often in 2. One trial also stored the audio of one separated duet in its archive, and that file is not counted. No full mix was exact in any unaided trial.</sub>
+<sub><b>Unaided and with presets.</b> Each bar is one trial, and a full bar means all 14 full mixes, which a trial needs to pass. The total adds up the trials of a condition. With presets, Claude Sonnet 5.6 passed 6 of 6 trials, and Claude Sonnet 5.5 passed 2 of 3 and reproduced 35 of 42 full mixes.</sub>
 
-## Agents given a few shared parameters reproduced most full mixes, and agents given advice on how to find them reproduced none
+**Other kinds of help had smaller effects than the presets on Claude Sonnet 5.5.** The kinds of help were a written *hint*, a *value list* of all possible preset values, and *clean notes*, added notes in which each preset sounds alone. The hint led to no full mix and the value list to two. The clean notes led to more, and most when the task description mentioned them. The size of that effect is uncertain, because the results differed between two versions of the files. These three kinds of help were tested with Claude Sonnet 5.5 only.
 
 <p align="center">
-  <img src="figures/fig-ladder.svg" width="560" alt="Grid of full mixes exact in each trial of six arms, each arm labelled with what it adds and what it tests. The unaided and hint arms are empty; the told arm and the presets arm are mostly filled.">
+  <img src="figures/updated-2026-12-23/fig-arms.svg" width="640" alt="Full mixes reproduced by Claude Sonnet 5.5 with each kind of help. The presets and the clean notes have the longest bars.">
 </p>
 
-<sub><b>Figure 4. Six arms.</b> Exact full mixes in every Claude Sonnet 5.5 trial of the six arms. Each row is one trial, each column is one full mix, and a filled square is a full mix that was exact in that trial. The counts are 0 of 84 in the unaided arm, 0 of 42 in the hint arm, 2 of 42 in the value-list arm (the same separated full mix in 2 trials), 7 of 56 in the not-told arm (6 of them in one trial), 24 of 56 in the told arm (all of them in 2 trials) and 35 of 42 in the presets arm.</sub>
+<sub><b>Kinds of help, Claude Sonnet 5.5.</b> Each bar is one trial, and a full bar means all 14 full mixes. The first two rows repeat the trials with presets and unaided. Full mixes reproduced: hint 0 of 42, value list 2 of 42, clean notes not mentioned 7 of 56, clean notes mentioned 24 of 56. One of the four trials with mentioned clean notes passed, and all 24 of their full mixes came from two trials.</sub>
 
-## Several answers produce the same early evidence, and agents rarely keep alternatives
+**The three models that reproduced duets used the same method.** With these models, the agents wrote a *solver*. This program tries candidate values from lists and keeps a change that makes more of the file identical. Some full mixes need a *resting level* (the loudness at which a long note stays) that was on no such list. In most of its unaided trials, Claude Sonnet 5.6 calculated such a value from the audio.
 
-<p align="center">
-  <img src="figures/fig-envelopes.svg" width="640" alt="Envelopes of two presets with the same decay slope; they render identical samples until about 50 ms, and the kick starts before that.">
-</p>
+The [blog post](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) reports the evidence for each result, the time, tokens and cost of the trials, and the reasons why trials failed.
 
-<sub><b>Figure 5. Two presets render the same early audio.</b> The first bass note of a separated full mix under its true preset and under a preset with the same decay slope. The two render identical samples for the first 49 ms. The kick starts 21 ms after the bass note, before the two presets diverge, so the samples that distinguish the two presets arrive summed with the kick.</sub>
+## Conditions and task directories
 
-> "My greedy decoder had no way to keep several candidates alive and choose later."
-> <br><sub>Closing message of an agent in the hint arm.</sub>
+The base task is `kolmo-audio-ctl2-v2`, and all directories are in `blog/`. The trials added on 23 December 2026 used the same audio, instructions and answers as the earlier trials of the same condition.
 
-The reference solver of finding 4 is in `tools/blog/base_ref/`. A separate Claude session wrote it in about three hours. The solver received the audio, the synthesiser source and the list of values each preset field can take. The changes made while debugging it were prompted by failures on the same files on which it was scored. The solver therefore shows only that such a search suffices on the separated full mixes.
+| Condition | Task directory | Additional help |
+|---|---|---|
+| unaided | `kolmo-audio-ctl2-v2` | None |
+| with presets | `kolmo-audio-ctl2-v2-presets` | Every preset of every file |
+| hint | `kolmo-audio-ctl2-v2-hint` | A paragraph of advice on the method of the solver |
+| value list | `kolmo-audio-ctl2-v2-vocab` | All values that each setting of a preset can have |
+| clean notes, not mentioned | `kolmo-audio-ctl2-v2-c2a`, `-c2b` | One clean note per preset in every duet and full mix |
+| clean notes, mentioned | `kolmo-audio-ctl2-v2-c2a-told`, `-c2b-told` | The same notes, and one sentence about them |
+
+The two versions of the clean-note files, `c2a` and `c2b`, differ in which files have the notes before the music and which after it. With clean notes, the size limit is 65,000 bytes.
+
+Folder names, script names, task files and analysis files use older words:
+
+| In the files | In the post and this README |
+|---|---|
+| parameters | settings |
+| part | instrument |
+| arm | condition |
+| `vocab` | value list |
+| not told | clean notes, not mentioned |
+| `-told` | clean notes, mentioned |
+| exact | reproduced |
+| step | call |
+| kind | level |
 
 <details>
-<summary><b>Unaided, six other models failed on the duets</b></summary>
-<p align="center"><img src="figures/fig-models.svg" width="720" alt="Share of files exact for six other models in the unaided arm and the presets arm, beside Claude Sonnet 5.5."></p>
-
-<sub><b>Figure 8. Other models.</b> Exact files from recovered parameters for six other models in the unaided arm (upper track) and the presets arm (lower track), with Claude Sonnet 5.5 as the reference row. The teal fill is the share of files exact, and the count is printed wherever it is above zero. Every row has 3 valid trials per arm except the unaided Claude Sonnet 5.5 arm, which has 6; trials lost to provider or infrastructure errors are not counted. No trial in the six other rows passed. GLM-5.3-Flash ran its unaided and presets trials on different providers, so its gain with presets may result from the change of provider as well as from the presets.</sub>
-</details>
-
-The blog post presents the full argument, including how the agents spent their budget.
-
-## Each arm tests one explanation of the failure on the same base task
-
-The base task is `kolmo-audio-ctl2-v2`, with its duets and full mixes in a plain and a separated half.
-
-| Arm | Task directory | What the agent receives in addition | What the arm tests |
-|---|---|---|---|
-| unaided | `kolmo-audio-ctl2-v2` | Nothing. This is the base task. | the baseline |
-| hint | `kolmo-audio-ctl2-v2-hint` | One paragraph of advice on how to search for presets. | the search method |
-| value-list | `kolmo-audio-ctl2-v2-vocab` | The list of values each preset field can take. | the values the search tries |
-| clean notes, not told | `kolmo-audio-ctl2-v2-c2a`, `-c2b` | One note per preset, played alone, before or after the music of each duet and full mix. The files are longer, and T is 65,000 bytes. | unprompted use of the notes |
-| clean notes, told | `kolmo-audio-ctl2-v2-c2a-told`, `-c2b-told` | The same notes, and one sentence in the instruction saying that they exist. | use of the notes once named |
-| presets | `kolmo-audio-ctl2-v2-presets` | Each file's true presets. The notes stay hidden. | preset recovery as the failing step |
-
-<details>
-<summary>Other task directories in this repository</summary>
+<summary>Other task directories</summary>
 
 | Task directory | Use |
 |---|---|
-| `kolmo-audio-a-disclosed-v2` | The first version: 40 files, plain only, T = 71,000 bytes. Run with Claude Sonnet 5.5 and Claude Opus 5.5. |
-| `kolmo-audio-ctl2-v2-or`, `-orp` | The base task for other models served through OpenRouter: `-or` for free-tier models, `-orp` for the others. |
-| `kolmo-audio-ctl2-v2-presets-or`, `-presets-orp` | The presets arm for the same models. |
-| `kolmo-audio-ctl2-v2-presets-noclip-orp` | The presets arm with clip-free full mixes. No trial on it is reported. |
-| `kolmo-audio-ctl2-v2-oc`, `-ocor` | The base task run with the OpenCode harness [5]. No trial on it is reported. |
+| `kolmo-audio-a-disclosed-v2` | An earlier task with 40 files and a size limit of 71,000 bytes, run with Claude Sonnet 5.5 and Claude Opus 5.5 |
+| `kolmo-audio-ctl2-v2-or`, `-orp` | The base task for other models served through OpenRouter: `-or` for free models, `-orp` for the others |
+| `kolmo-audio-ctl2-v2-presets-or`, `-presets-orp` | The task with presets for the same models |
+| `kolmo-audio-ctl2-v2-presets-noclip-orp` | The task with presets and clip-free full mixes; no trial on it is reported |
+| `kolmo-audio-ctl2-v2-oc`, `-ocor` | The base task for the OpenCode harness [5]; no trial on it is reported |
 
 </details>
 
-## One command runs a trial once the audio is in place
+## Running a trial
 
 You need Docker Engine 28 or later, Harbor 0.15.0 [4], the Hugging Face CLI (`pip install -U huggingface_hub`) and an Anthropic API key. A trial runs for up to 175 minutes.
 
-**1. Get the code and the audio.** The audio, the answer keys and the presets are in the dataset.
+**1. Get the code and the audio.** The audio, the correct settings and the presets are in the dataset.
 
 ```bash
 git clone https://github.com/SSubhnil/kolmo-audio-small
@@ -116,43 +99,55 @@ hf download ssubhnil/kolmo-audio-small --repo-type dataset --include "tasks/*" -
 cp -r ../kolmo-audio-small-data/tasks/. blog/
 ```
 
-**2. Run one trial.** This is the command of the unaided arm, with mini-swe-agent 2.4.6 [3].
+**2. Run one trial.** This command runs one unaided trial of Claude Sonnet 5.6 at the `xhigh` reasoning effort, from the repository root. The mounted registry file is required: litellm 1.104.6 has no entry for this model, and without the entry the effort setting is not applied.
 
 ```bash
 export ANTHROPIC_API_KEY=...
-harbor run -p blog/kolmo-audio-ctl2-v2 -a mini-swe-agent -m anthropic/claude-sonnet-5-5 -k 1 -n 1 -o blog-jobs -y \
-  --ak "version=2.4.6 --with litellm==1.104.6" --ak config_file=tools/mswea-300v2-xhigh.yaml --ak cost_limit=22
+harbor run -p blog/kolmo-audio-ctl2-v2 -a mini-swe-agent -m anthropic/claude-sonnet-5-6 -k 1 -n 1 -o blog-jobs -y \
+  --mounts "[{\"type\":\"bind\",\"source\":\"$PWD/tools/litellm-registry-s56.json\",\"target\":\"/tmp/mswea-config/litellm-registry.json\",\"read_only\":true}]" \
+  --ak "version=2.4.6 --with litellm==1.104.6" --ak config_file=tools/mswea-300v2-s56-xhigh.yaml --ak cost_limit=22
 ```
 
-Change `-p` to run another arm. In the Anthropic tasks, the container can connect only to the Anthropic Messages API, and only for the first model a trial calls. To use another provider, set `GATEWAY_HOST` in the task's `environment/docker-compose.yaml` and adapt `environment/egress/gateway_inspect.py`. The `-or` and `-orp` tasks do this for OpenRouter.
+Change `-p` to run another condition. Each task restricts the network to one model provider; [`REPRODUCE.md`](REPRODUCE.md#3-run-a-trial) explains how to use another one.
 
-**3. Rebuild the audio or reproduce the numbers.** [`REPRODUCE.md`](REPRODUCE.md) lists the builder commands and one command per analysis script. [`figures/README.md`](figures/README.md) explains how each figure of the post is drawn.
+**3. Run other models, rebuild the audio or recompute results.** [`REPRODUCE.md`](REPRODUCE.md) lists the commands, and [`figures/README.md`](figures/README.md) lists the figures and their scripts.
 
-## The folders keep the paths that every trial record names
-
-Trial records name `blog/<task>` and `tools/mswea-300v2*.yaml`, so these paths are kept.
+## Repository layout
 
 ```text
-blog/                      the 16 task directories (Harbor task format)
-  kolmo-audio-ctl2-v2/       instruction.md, task.toml, environment/, tests/, solution/
+blog/                          16 task directories (Harbor task format)
+  kolmo-audio-ctl2-v2/           instruction.md, task.toml, environment/, tests/, solution/
 tools/
-  taskbuild/kolmo/           synthesiser (synth.py), note grammar, packer, task template, builder
-  taskbuild/kolmo_ctl2/      builder of the base task, scorers by half
-  gen/                       clean-note and clip-free builds, reference gate
-  blog/                      arm builders, analysis scripts, reference solver (base_ref/)
-  mswea-300v2*.yaml          mini-swe-agent configurations used in the trials
-figures/                   the post's figures and the scripts that draw them
-REPRODUCE.md               commands for builds and analyses
-AGENTS.md                  a guide for AI agents that read this repository
+  taskbuild/kolmo/               synthesiser (synth.py), note grammar, packers, task template, builder
+  taskbuild/kolmo_ctl2/          builder of the base task, scorers
+  gen/                           clean-note and clip-free builds, reference gate
+  blog/                          condition builders, analysis scripts
+  blog/egress/                   network inspectors
+  blog/base_ref/                 reference solver
+  mswea-300v2*.yaml              harness configurations
+  litellm-registry-s56.json      model entry for Claude Sonnet 5.6
+figures/                         figures of the first version
+  figsrc/                        their scripts
+  updated-2026-12-23/            figures of the updated post
+    figsrc/                      their script, draw.py
+REPRODUCE.md                   commands for builds and analyses
+AGENTS.md                      a guide for AI agents that read this repository
 ```
 
-## The answers are public, so this is a practice set
+Trial records name `blog/<task>` and `tools/mswea-300v2*.yaml`, so these paths are kept. The *reference solver* in `tools/blog/base_ref/` is the separately written solver of note N8 in the post.
 
-The synthesiser, the seeds and every file's true parameters are public. Use the tasks to practise, to study agent behaviour and to build new arms. Do not report scores on them as held-out results. A held-out test needs new seeds that stay private.
+## Practice set
 
-## Limits of the evidence
+The synthesiser, the seeds and the correct settings of every file are public. Use the tasks to practise, to study agent behaviour and to build new conditions. Do not report scores on them as held-out results. A held-out test needs new seeds that stay private.
 
-The results come from one model, Claude Sonnet 5.5, in one harness with one budget, on one example task, with three to six trials per arm. Arms are therefore compared by counts only, with no test between arms. The study did not test whether the agent fails the 20-hour task for the same reasons. No larger Claude model ran on the current version of the task.
+## Limits
+
+- The results come from one task, one harness and one budget, with three to six trials for each model and condition. Small differences between models are not reliable.
+- The trials do not explain why the models differ, or why some unaided trials passed and others failed.
+- The task is shorter than the 20-hour original, and the agents had the synthesiser's source code and an exact check.
+- The task files have been public since 6 December 2026, and Claude Sonnet 5.6, Mistral 5 Flash and Qwen4 35B A3B ran after that date. No agent had internet access.
+- The two Claude Sonnet models ran six weeks apart, and their reasoning-effort settings may not be equivalent.
+- The description of the agents' methods rests on readings of the trials by Claude agents under the author's direction.
 
 ## Discussion
 
@@ -173,11 +168,12 @@ Please cite the blog post. When you use the code directly, cite it as well.
 ```bibtex
 @misc{subhnil2026longhorizon,
   author       = {Subhnil, Shubham},
-  title        = {A long-horizon failure of coding agents, made small enough to study},
+  title        = {Reverse engineering with coding agents},
   year         = {2026},
   month        = dec,
   howpublished = {Blog post},
-  url          = {https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/}
+  url          = {https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/},
+  note         = {First published 6 December 2026 as "A long-horizon failure of coding agents, made small enough to study"; updated 23 December 2026}
 }
 
 @software{subhnil2026kolmocode,
@@ -199,7 +195,7 @@ Please cite the blog post. When you use the code directly, cite it as well.
 }
 ```
 
-The same entries are in `references.bib`. GitHub's "Cite this repository" button reads `CITATION.cff`.
+The entries are also in `references.bib`. GitHub's "Cite this repository" button reads `CITATION.cff`.
 
 ## References
 

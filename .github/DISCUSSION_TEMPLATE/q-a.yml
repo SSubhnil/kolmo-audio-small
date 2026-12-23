@@ -3,7 +3,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ask about the study, its results, the task or the data. Many answers are in the [blog post](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) and its appendix, Method notes. To report an error or something that does not run, [open an issue](https://github.com/SSubhnil/kolmo-audio-small/issues/new/choose) instead.
+        Ask about the study, its results, the task or the data. Many answers are in the [blog post](https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/) and the notes in its appendix. To report an error or something that does not run, [open an issue](https://github.com/SSubhnil/kolmo-audio-small/issues/new/choose) instead.
   - type: input
     id: where
     attributes:

@@ -58,8 +58,10 @@ _first_model = None  # model of the first request seen in this trial (model pin)
 # The allowed models and the one provider each may be served by (OpenRouter provider slugs).
 # Provider history: GLM-5.3-Flash on primeintellect until 16 Nov 2026, morph/fp8 until 25 Nov 2026, then novita/fp8;
 # Muse Spark 1.3 (contributor tier) added on 16 Nov 2026, served by meta.
+# Mistral 5 Flash (preview), on mistral/contributor, and Qwen4 35B A3B, on primeintellect/fp8, added on 21 Dec 2026.
 PAID = {"z-ai/glm-5.3-flash": "novita/fp8", "deepseek/deepseek-v4.1-flash": "deepinfra/fp8",
-        "meta/muse-spark-1.3-contributor": "meta"}
+        "meta/muse-spark-1.3-contributor": "meta", "mistralai/mistral-5-flash": "mistral/contributor",
+        "qwen/qwen4-35b-a3b": "primeintellect/fp8"}
 
 
 def setup(gateway, log_dir, key_dir="/run/egress-ca"):
